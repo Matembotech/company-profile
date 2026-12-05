@@ -1,35 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import localFont from "next/font/local";
+import { Montserrat } from "next/font/google";
 import { Reshaped } from "reshaped";
 import { AuthProvider } from "./context/AuthContext";
 
-const monaSans = localFont({
-  src: [
-    {
-      path: "../fonts/MonaSans-Regular.woff2",
-      weight: "400",
-    },
-    {
-      path: "../fonts/MonaSans-Medium.woff2",
-      weight: "500",
-    },
-    {
-      path: "../fonts/MonaSans-Bold.woff2",
-      weight: "700",
-    },
-  ],
-});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const montserrat = Montserrat({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-montserrat",
 });
 
 export const metadata: Metadata = {
@@ -43,16 +23,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased
-        ${monaSans.className}`}
-      >
-        <div className="bg-[#242424] min-h-screen">
-          <Reshaped>
-            <AuthProvider>{children}</AuthProvider>
-          </Reshaped>
-        </div>
+    <html lang="en" className={montserrat.variable}>
+      <body className="font-sans bg-background text-foreground min-h-screen antialiased">
+        <Reshaped>
+          <AuthProvider>{children}</AuthProvider>
+        </Reshaped>
       </body>
     </html>
   );

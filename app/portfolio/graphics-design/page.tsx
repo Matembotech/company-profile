@@ -112,9 +112,9 @@ export default function GraphicsDesignsPage() {
     lightboxIndex !== null ? activeCategory.images[lightboxIndex] : null;
 
   return (
-    <div className="relative bg-[#242424] min-h-screen overflow-x-hidden">
+    <div className="relative bg-background min-h-screen overflow-x-hidden">
       <NavBar />
-      <hr className="w-full border-[#0F9BD0] border-t-1 rounded-full" />
+      <hr className="w-full border-accent/30 border-t" />
 
       {/* Hero */}
       <section className="relative pt-20 sm:pt-28 pb-10 sm:pb-14 px-4 sm:px-6 md:px-10">
@@ -122,7 +122,7 @@ export default function GraphicsDesignsPage() {
           <motion.h6
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-[0.85rem] font-semibold text-[#0F9BD0] tracking-[0.2em] uppercase mb-4"
+            className="text-[0.85rem] font-semibold text-accent tracking-[0.2em] uppercase mb-4"
           >
             Graphics Design Portfolio
           </motion.h6>
@@ -131,7 +131,7 @@ export default function GraphicsDesignsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-[2.5rem] sm:text-[3.5rem] font-extrabold text-[#FFFFFF] tracking-tighter leading-tight mb-6"
+            className="text-[2.5rem] sm:text-[3.5rem] font-bold text-foreground tracking-tighter leading-tight mb-6"
           >
             Graphics Designs
           </motion.h1>
@@ -140,7 +140,7 @@ export default function GraphicsDesignsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-[#b9b9b9] text-base sm:text-lg leading-relaxed mx-auto"
+            className="text-muted-strong text-base sm:text-lg leading-relaxed mx-auto"
           >
             Explore our collection of logo designs, posters, flyers, and photo
             creations — each crafted to capture your brand&apos;s unique identity.
@@ -163,8 +163,8 @@ export default function GraphicsDesignsPage() {
                 onClick={() => setActiveTab(cat.id)}
                 className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer border flex items-center gap-2 ${
                   activeTab === cat.id
-                    ? "bg-[#0F9BD0] text-white border-[#0F9BD0] shadow-[0_0_12px_rgba(15,155,208,0.3)]"
-                    : "bg-transparent text-[#b9b9b9] border-white/[0.15] hover:border-[#0F9BD0] hover:text-white"
+                    ? "bg-accent text-white border-accent shadow-soft"
+                    : "bg-surface text-muted-strong border-border hover:border-accent hover:text-accent"
                 }`}
               >
                 <Palette size={14} />
@@ -193,15 +193,7 @@ export default function GraphicsDesignsPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.06 }}
-                  className="group rounded-2xl overflow-hidden border cursor-pointer"
-                  style={{
-                    borderColor: "rgba(255,255,255,0.06)",
-                    backgroundColor: "rgba(255,255,255,0.02)",
-                  }}
-                  whileHover={{
-                    borderColor: "rgba(15,155,208,0.4)",
-                    transition: { duration: 0.3 },
-                  }}
+                  className="group rounded-2xl overflow-hidden border border-border bg-surface shadow-soft cursor-pointer hover:border-accent/40 hover:shadow-lift transition-all duration-300"
                   onClick={() => openLightbox(i)}
                 >
                   <div className="relative w-full aspect-[4/3] overflow-hidden">
@@ -214,7 +206,7 @@ export default function GraphicsDesignsPage() {
                     />
                     {/* Overlay on hover */}
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
-                      <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-[#0F9BD0] text-white text-xs font-semibold px-4 py-2 rounded-full flex items-center gap-1.5">
+                      <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-accent text-white text-xs font-semibold px-4 py-2 rounded-full flex items-center gap-1.5">
                         View
                         <ArrowRight size={12} />
                       </span>
@@ -222,10 +214,10 @@ export default function GraphicsDesignsPage() {
                   </div>
 
                   <div className="p-4">
-                    <p className="text-sm font-medium text-[#FFFFFF] group-hover:text-[#0F9BD0] transition-colors duration-300 truncate">
+                    <p className="text-sm font-semibold text-foreground group-hover:text-accent transition-colors duration-300 truncate">
                       {img.alt}
                     </p>
-                    <p className="text-xs mt-1" style={{ color: "rgba(185,185,185,0.45)" }}>
+                    <p className="text-xs mt-1 text-muted">
                       {activeCategory.label}
                     </p>
                   </div>
@@ -239,8 +231,7 @@ export default function GraphicsDesignsPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="text-center text-xs mt-8"
-            style={{ color: "rgba(185,185,185,0.35)" }}
+            className="text-center text-xs mt-8 text-muted"
           >
             Showing {activeCategory.images.length}{" "}
             {activeCategory.images.length === 1 ? "item" : "items"} in{" "}
@@ -252,26 +243,20 @@ export default function GraphicsDesignsPage() {
       {/* CTA */}
       <section className="relative py-16 sm:py-20 px-4 sm:px-6 md:px-10">
         <div className="max-w-3xl mx-auto text-center">
-          <div
-            className="rounded-2xl overflow-hidden p-8 sm:p-12"
-            style={{
-              backgroundColor: "#181818",
-              border: "1px solid rgba(15,155,208,0.15)",
-            }}
-          >
-            <div className="w-14 h-14 rounded-full bg-[#0F9BD0]/10 border border-[#0F9BD0]/20 flex items-center justify-center mx-auto mb-5">
-              <Palette size={24} className="text-[#0F9BD0]" />
+          <div className="rounded-2xl overflow-hidden p-8 sm:p-12 bg-surface border border-border shadow-soft">
+            <div className="w-14 h-14 rounded-full bg-accent-soft border border-accent/20 flex items-center justify-center mx-auto mb-5">
+              <Palette size={24} className="text-accent" />
             </div>
-            <h2 className="text-[1.75rem] sm:text-[2.25rem] font-extrabold text-[#FFFFFF] tracking-tight mb-4">
+            <h2 className="text-[1.75rem] sm:text-[2.25rem] font-bold text-foreground tracking-tight mb-4">
               Need Custom Graphics?
             </h2>
-            <p className="text-[#b9b9b9] text-sm leading-relaxed mb-8 mx-auto">
+            <p className="text-muted-strong text-sm leading-relaxed mb-8 mx-auto">
               Whether it&apos;s a logo, poster, flyer, or social media graphics
               — we create designs that make your brand stand out.
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-[#0F9BD0] hover:bg-[#0c7ea9] text-white font-bold py-3 px-8 rounded-full transition-colors duration-300 shadow-[0_0_20px_rgba(15,155,208,0.25)] cursor-pointer"
+              className="inline-flex items-center gap-2 bg-accent hover:bg-accent-strong text-white font-bold py-3 px-8 rounded-full transition-colors duration-300 shadow-soft cursor-pointer"
             >
               Start a Project
               <ArrowRight size={16} />

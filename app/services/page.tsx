@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
-import { ChevronDown, ArrowRight, ExternalLink, Star } from "lucide-react";
+import { ChevronDown, ExternalLink } from "lucide-react";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import BookCallButton from "@/components/BookCallButton";
@@ -113,7 +112,6 @@ const serviceBlocks: ServiceBlock[] = [
     ],
     image: "/24114.png",
   },
-  
 ];
 
 const featuredWork = [
@@ -153,24 +151,23 @@ function AccordionItem({
   onToggle: () => void;
 }) {
   return (
-    <div
-      className="border-b"
-      style={{ borderColor: "rgba(255,255,255,0.06)" }}
-    >
+    <div className="border-b border-border last:border-b-0">
       <button
         onClick={onToggle}
         className="w-full flex items-center justify-between py-4 text-left cursor-pointer group"
+        aria-expanded={isOpen}
       >
         <span
-          className="text-sm font-medium transition-colors duration-200"
-          style={{ color: isOpen ? "#FFFFFF" : "#b9b9b9" }}
+          className={`text-sm font-semibold transition-colors duration-200 ${
+            isOpen ? "text-foreground" : "text-muted-strong group-hover:text-foreground"
+          }`}
         >
           {title}
         </span>
         <motion.span
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.25, ease: "easeInOut" }}
-          style={{ color: isOpen ? "#0F9BD0" : "rgba(185,185,185,0.3)" }}
+          className={isOpen ? "text-accent" : "text-muted"}
         >
           <ChevronDown size={16} />
         </motion.span>
@@ -185,12 +182,7 @@ function AccordionItem({
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <p
-              className="pb-4 text-sm leading-relaxed"
-              style={{ color: "rgba(185,185,185,0.6)" }}
-            >
-              {body}
-            </p>
+            <p className="pb-4 text-sm leading-relaxed text-muted">{body}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -215,9 +207,9 @@ export default function ServicesPage() {
   };
 
   return (
-    <div className="relative bg-[#242424] min-h-screen overflow-x-hidden">
+    <div className="relative bg-background min-h-screen overflow-x-hidden">
       <NavBar />
-      <hr className="w-full border-[#0F9BD0] border-t-1 rounded-full" />
+      <hr className="w-full border-accent/30 border-t" />
 
       {/* ═══════════════════════════════════════════
           HERO
@@ -227,7 +219,7 @@ export default function ServicesPage() {
           <motion.h6
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-[0.85rem] font-semibold text-[#0F9BD0] tracking-[0.2em] uppercase mb-4"
+            className="text-[0.85rem] font-semibold text-accent tracking-[0.2em] uppercase mb-4"
           >
             Our Services
           </motion.h6>
@@ -236,7 +228,7 @@ export default function ServicesPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-[2.5rem] sm:text-[3.75rem] font-extrabold text-[#FFFFFF] tracking-tighter leading-tight mb-6"
+            className="text-[2.5rem] sm:text-[3.75rem] font-bold text-foreground tracking-tighter leading-tight mb-6"
           >
             Our Services
           </motion.h1>
@@ -245,7 +237,7 @@ export default function ServicesPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-[#b9b9b9] text-base sm:text-lg leading-relaxed mx-auto"
+            className="text-muted-strong text-base sm:text-lg leading-relaxed mx-auto"
           >
             We craft world-class digital experiences that elevate your brand and
             drive results. From strategy to execution, we bring your vision to
@@ -264,11 +256,11 @@ export default function ServicesPage() {
         return (
           <section
             key={blockIdx}
-            className="relative py-16 sm:py-24 px-4 sm:px-6 md:px-10"
-            style={{
-              backgroundColor:
-                blockIdx % 2 === 1 ? "#181818" : "transparent",
-            }}
+            className={`relative py-16 sm:py-24 px-4 sm:px-6 md:px-10 ${
+              blockIdx % 2 === 1
+                ? "bg-surface-muted border-y border-border"
+                : ""
+            }`}
           >
             <div className="max-w-7xl mx-auto">
               <div
@@ -278,18 +270,18 @@ export default function ServicesPage() {
               >
                 {/* ── TEXT SIDE ── */}
                 <div className="flex-1 w-full lg:w-1/2">
-                  <h2 className="text-[1.75rem] sm:text-[2.25rem] font-extrabold text-[#FFFFFF] tracking-tight mb-4">
+                  <h2 className="text-[1.75rem] sm:text-[2.25rem] font-bold text-foreground tracking-tight mb-4">
                     {block.heading}
                   </h2>
 
-                  <div className="w-10 h-[3px] bg-[#0F9BD0] rounded-full mb-5" />
+                  <div className="w-10 h-[3px] bg-accent rounded-full mb-5" />
 
-                  <p className="text-[#b9b9b9] text-sm leading-relaxed mb-8">
+                  <p className="text-muted-strong text-sm leading-relaxed mb-8">
                     {block.description}
                   </p>
 
                   {/* Accordion */}
-                  <div className="rounded-xl border overflow-hidden" style={{ borderColor: "rgba(255,255,255,0.06)", backgroundColor: "rgba(255,255,255,0.02)" }}>
+                  <div className="rounded-xl border border-border bg-surface shadow-soft overflow-hidden">
                     <div className="px-5">
                       {block.accordion.map((item, itemIdx) => (
                         <AccordionItem
@@ -308,12 +300,7 @@ export default function ServicesPage() {
 
                 {/* ── IMAGE SIDE ── */}
                 <div className="flex-1 w-full lg:w-1/2">
-                  <div
-                    className="rounded-2xl border overflow-hidden"
-                    style={{
-                      borderColor: "rgba(255,255,255,0.08)",
-                    }}
-                  >
+                  <div className="rounded-2xl border border-border overflow-hidden shadow-soft bg-surface">
                     <div className="relative w-full aspect-[4/3]">
                       <Image
                         src={block.image}
@@ -336,38 +323,21 @@ export default function ServicesPage() {
           ═══════════════════════════════════════════ */}
       <section className="relative py-16 sm:py-20 px-4 sm:px-6 md:px-10">
         <div className="max-w-5xl mx-auto">
-          <div
-            className="relative rounded-2xl overflow-hidden p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8"
-            style={{
-              backgroundColor: "#181818",
-              border: "1px solid rgba(15,155,208,0.15)",
-            }}
-          >
-            {/* Glow effect on left edge */}
-            <div
-              className="absolute left-0 top-0 bottom-0 w-1"
-              style={{
-                background:
-                  "linear-gradient(to bottom, #0F9BD0, transparent)",
-                boxShadow: "0 0 20px rgba(15,155,208,0.4)",
-              }}
-            />
+          <div className="relative rounded-2xl overflow-hidden p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 bg-surface border border-border shadow-soft">
+            {/* Accent edge */}
+            <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-accent to-transparent" />
 
             <div className="flex-1">
-              <h2 className="text-[1.75rem] sm:text-[2.5rem] font-extrabold text-[#FFFFFF] tracking-tight leading-tight">
+              <h2 className="text-[1.75rem] sm:text-[2.5rem] font-bold text-foreground tracking-tight leading-tight">
                 Let&apos;s Create Something
                 <br />
                 Amazing Together!
               </h2>
             </div>
 
-            <motion.button
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className=""
-            >
-              <BookCallButton className="mr-2 cursor-pointer shrink-0 bg-[#0F9BD0] hover:bg-[#0c7ea9] text-white font-bold py-3.5 px-8 rounded-full flex items-center gap-2.5 transition-colors duration-300 shadow-[0_0_20px_rgba(15,155,208,0.25)] cursor-pointer" />
-            </motion.button>
+            <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+              <BookCallButton className="mr-2 cursor-pointer shrink-0 bg-accent hover:bg-accent-strong text-white font-bold py-3.5 px-8 rounded-full flex items-center gap-2.5 transition-colors duration-300 shadow-soft" />
+            </motion.div>
           </div>
         </div>
       </section>
@@ -375,14 +345,14 @@ export default function ServicesPage() {
       {/* ═══════════════════════════════════════════
           FEATURED WORK
           ═══════════════════════════════════════════ */}
-      <section className="relative py-16 sm:py-24 px-4 sm:px-6 md:px-10" style={{ backgroundColor: "#181818" }}>
+      <section className="relative py-16 sm:py-24 px-4 sm:px-6 md:px-10 bg-surface-muted border-y border-border">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
             <motion.h6
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-[0.85rem] font-semibold text-[#0F9BD0] tracking-[0.2em] uppercase mb-4"
+              className="text-[0.85rem] font-semibold text-accent tracking-[0.2em] uppercase mb-4"
             >
               Our Featured Work
             </motion.h6>
@@ -391,7 +361,7 @@ export default function ServicesPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-[2rem] sm:text-[2.75rem] font-extrabold text-[#FFFFFF] tracking-tight mb-4"
+              className="text-[2rem] sm:text-[2.75rem] font-bold text-foreground tracking-tight mb-4"
             >
               Our Featured Work
             </motion.h2>
@@ -405,18 +375,10 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="group rounded-2xl overflow-hidden border cursor-pointer"
-                style={{
-                  borderColor: "rgba(255,255,255,0.06)",
-                  backgroundColor: "rgba(255,255,255,0.03)",
-                }}
-                whileHover={{
-                  borderColor: "rgba(15,155,208,0.4)",
-                  transition: { duration: 0.3 },
-                }}
+                className="group rounded-2xl overflow-hidden border border-border bg-surface shadow-soft hover:border-accent/40 hover:shadow-lift transition-all duration-300 cursor-pointer"
               >
                 {/* Image */}
-                <div className="relative h-48 sm:h-56 overflow-hidden">
+                <div className="relative h-48 sm:h-56 overflow-hidden border-b border-border">
                   <Image
                     src={work.image}
                     alt={work.title}
@@ -432,11 +394,7 @@ export default function ServicesPage() {
                     {work.tags.map((tag, j) => (
                       <span
                         key={j}
-                        className="text-[0.65rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full"
-                        style={{
-                          color: "#0F9BD0",
-                          backgroundColor: "rgba(15,155,208,0.1)",
-                        }}
+                        className="text-[0.65rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full text-accent-strong bg-accent-soft"
                       >
                         {tag}
                       </span>
@@ -448,21 +406,14 @@ export default function ServicesPage() {
                     href={work.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium transition-colors w-fit"
-                    style={{ color: "rgba(185,185,185,0.5)" }}
-                    onMouseEnter={(e) =>
-                      (e.currentTarget.style.color = "#0F9BD0")
-                    }
-                    onMouseLeave={(e) =>
-                      (e.currentTarget.style.color = "rgba(185,185,185,0.5)")
-                    }
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-accent transition-colors w-fit"
                   >
                     Visit Website
                     <ExternalLink size={12} />
                   </a>
 
                   {/* Title */}
-                  <h3 className="text-lg font-bold text-[#FFFFFF] group-hover:text-[#0F9BD0] transition-colors duration-300 mt-1">
+                  <h3 className="text-lg font-bold text-foreground group-hover:text-accent transition-colors duration-300 mt-1">
                     {work.title}
                   </h3>
                 </div>

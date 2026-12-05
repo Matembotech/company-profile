@@ -8,9 +8,9 @@ import Footer from "@/components/Footer";
 
 export default function AppDesignsPage() {
   return (
-    <div className="relative bg-[#242424] min-h-screen overflow-x-hidden">
+    <div className="relative bg-background min-h-screen overflow-x-hidden">
       <NavBar />
-      <hr className="w-full border-[#0F9BD0] border-t-1 rounded-full" />
+      <hr className="w-full border-accent/30 border-t" />
 
       {/* Hero */}
       <section className="relative pt-20 sm:pt-28 pb-12 sm:pb-16 px-4 sm:px-6 md:px-10">
@@ -18,7 +18,7 @@ export default function AppDesignsPage() {
           <motion.h6
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-[0.85rem] font-semibold text-[#0F9BD0] tracking-[0.2em] uppercase mb-4"
+            className="text-[0.85rem] font-semibold text-accent tracking-[0.2em] uppercase mb-4"
           >
             App Design Portfolio
           </motion.h6>
@@ -27,7 +27,7 @@ export default function AppDesignsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-[2.5rem] sm:text-[3.5rem] font-extrabold text-[#FFFFFF] tracking-tighter leading-tight mb-6"
+            className="text-[2.5rem] sm:text-[3.5rem] font-bold text-foreground tracking-tighter leading-tight mb-6"
           >
             App Designs
           </motion.h1>
@@ -41,21 +41,17 @@ export default function AppDesignsPage() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
-            className="rounded-2xl border p-10 sm:p-14"
-            style={{
-              backgroundColor: "rgba(255,255,255,0.02)",
-              borderColor: "rgba(255,255,255,0.06)",
-            }}
+            className="rounded-2xl border border-border bg-surface shadow-soft p-10 sm:p-14"
           >
-            <div className="w-16 h-16 rounded-full bg-[#0F9BD0]/10 border border-[#0F9BD0]/20 flex items-center justify-center mx-auto mb-6">
-              <Smartphone size={28} className="text-[#0F9BD0]" />
+            <div className="w-16 h-16 rounded-full bg-accent-soft border border-accent/20 flex items-center justify-center mx-auto mb-6">
+              <Smartphone size={28} className="text-accent" />
             </div>
 
-            <h2 className="text-[1.5rem] sm:text-[1.75rem] font-extrabold text-[#FFFFFF] tracking-tight mb-3">
+            <h2 className="text-[1.5rem] sm:text-[1.75rem] font-bold text-foreground tracking-tight mb-3">
               No Projects Yet
             </h2>
 
-            <p className="text-[#b9b9b9] text-sm leading-relaxed mb-8">
+            <p className="text-muted-strong text-sm leading-relaxed mb-8">
               We don&apos;t have any app design projects to showcase right now.
               But we&apos;re actively working on exciting mobile experiences —
               check back soon or reach out to start a project together!
@@ -63,7 +59,7 @@ export default function AppDesignsPage() {
 
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-[#0F9BD0] hover:bg-[#0c7ea9] text-white font-bold py-3 px-7 rounded-full transition-colors duration-300 shadow-[0_0_20px_rgba(15,155,208,0.25)] cursor-pointer"
+              className="inline-flex items-center gap-2 bg-accent hover:bg-accent-strong text-white font-bold py-3 px-7 rounded-full transition-colors duration-300 shadow-soft cursor-pointer"
             >
               Start a Project
               <ArrowRight size={16} />

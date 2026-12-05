@@ -8,7 +8,7 @@ export default function BookCallButton({ className }: { className?: string }) {
     (async function () {
       const cal = await getCalApi();
       cal("ui", {
-        theme: "dark",
+        theme: "light",
         hideEventTypeDetails: false,
       });
     })();

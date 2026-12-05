@@ -160,16 +160,15 @@ export default function ContactPage() {
 
   /* ── Styles ── */
   const inputClass = (field: keyof FormData) =>
-    `w-full bg-white/[0.03] border rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/25 outline-none transition-colors duration-200 ${
-      fieldError(field)
-        ? "border-red-500/60 focus:border-red-400"
-        : "border-white/[0.08] focus:border-[#0F9BD0]"
+    `w-full bg-surface border rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted/60 outline-none transition-colors duration-200 ${fieldError(field)
+      ? "border-red-400 focus:border-red-500"
+      : "border-border focus:border-accent focus:ring-2 focus:ring-accent/15"
     }`;
 
   return (
-    <div className="relative bg-[#242424] min-h-screen overflow-x-hidden">
+    <div className="relative bg-background min-h-screen overflow-x-hidden">
       <NavBar />
-      <hr className="w-full border-[#0F9BD0] border-t-1 rounded-full" />
+      <hr className="w-full border-accent/30 border-t" />
 
       <section className="relative pt-16 sm:pt-24 pb-20 sm:pb-28 px-4 sm:px-6 md:px-10">
         <div className="max-w-7xl mx-auto">
@@ -180,7 +179,7 @@ export default function ContactPage() {
               <motion.h6
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-[0.85rem] font-semibold text-[#0F9BD0] tracking-[0.2em] uppercase mb-4"
+                className="text-[0.85rem] font-semibold text-accent tracking-[0.2em] uppercase mb-4"
               >
                 Get In Touch
               </motion.h6>
@@ -189,7 +188,7 @@ export default function ContactPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
-                className="text-[2.5rem] sm:text-[3.5rem] font-extrabold text-[#FFFFFF] tracking-tighter leading-[1.05] mb-6"
+                className="text-[2.5rem] sm:text-[3.5rem] font-bold text-foreground tracking-tighter leading-[1.05] mb-6"
               >
                 Let&apos;s Work
                 <br />
@@ -200,7 +199,7 @@ export default function ContactPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="text-[#b9b9b9] text-base leading-relaxed mb-10 max-w-md"
+                className="text-muted-strong text-base leading-relaxed mb-10 max-w-md"
               >
                 Have a project in mind or a question about our services?
                 We&apos;d love to hear from you. Fill out the form and our team
@@ -228,14 +227,14 @@ export default function ContactPage() {
                   },
                 ].map((item) => (
                   <div key={item.label} className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#0F9BD0]/10 border border-[#0F9BD0]/20 flex items-center justify-center shrink-0">
-                      <item.icon size={18} className="text-[#0F9BD0]" />
+                    <div className="w-10 h-10 rounded-xl bg-accent-soft border border-accent/20 flex items-center justify-center shrink-0">
+                      <item.icon size={18} className="text-accent" />
                     </div>
                     <div className="flex flex-col">
-                      <span className="text-sm font-semibold text-white">
+                      <span className="text-sm font-semibold text-foreground">
                         {item.label}
                       </span>
-                      <span className="text-xs text-[#b9b9b9]">
+                      <span className="text-xs text-muted">
                         {item.detail}
                       </span>
                     </div>
@@ -250,22 +249,15 @@ export default function ContactPage() {
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2, duration: 0.5 }}
-                className="rounded-2xl sm:rounded-2xl border overflow-hidden"
-                style={{
-                  borderColor: "rgba(255,255,255,0.08)",
-                  backgroundColor: "rgba(255,255,255,0.02)",
-                }}
+                className="rounded-2xl sm:rounded-2xl border border-border bg-surface shadow-soft overflow-hidden"
               >
                 {/* Progress indicator */}
-                <div
-                  className="px-6 sm:px-8 py-5 border-b"
-                  style={{ borderColor: "rgba(255,255,255,0.06)" }}
-                >
+                <div className="px-6 sm:px-8 py-5 border-b border-border">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-semibold text-[#b9b9b9] uppercase tracking-wider">
+                    <span className="text-xs font-semibold text-muted-strong uppercase tracking-wider">
                       Step {step} of {TOTAL_STEPS}
                     </span>
-                    <span className="text-xs text-[#b9b9b9]/50">
+                    <span className="text-xs text-muted">
                       {step === 1
                         ? "About You"
                         : step === 2
@@ -279,15 +271,10 @@ export default function ContactPage() {
                     {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
                       <div
                         key={i}
-                        className="h-1.5 rounded-full flex-1 transition-all duration-300"
-                        style={{
-                          backgroundColor:
-                            step === TOTAL_STEPS
-                              ? "#0F9BD0"
-                              : i + 1 <= step
-                                ? "#0F9BD0"
-                                : "rgba(255,255,255,0.08)",
-                        }}
+                        className={`h-1.5 rounded-full flex-1 transition-all duration-300 ${step === TOTAL_STEPS || i + 1 <= step
+                            ? "bg-accent"
+                            : "bg-surface-muted"
+                          }`}
                       />
                     ))}
                   </div>
@@ -298,7 +285,7 @@ export default function ContactPage() {
                   <AnimatePresence mode="wait">
                     {step === 1 && (
                       <StepWrapper key="step1">
-                        <h3 className="text-xl font-bold text-white mb-6">
+                        <h3 className="text-xl font-bold text-foreground mb-6">
                           Who are you?
                         </h3>
                         <div className="flex flex-col gap-5">
@@ -342,10 +329,10 @@ export default function ContactPage() {
 
                     {step === 2 && (
                       <StepWrapper key="step2">
-                        <h3 className="text-xl font-bold text-white mb-2">
+                        <h3 className="text-xl font-bold text-foreground mb-2">
                           What do you need?
                         </h3>
-                        <p className="text-sm text-[#b9b9b9] mb-6">
+                        <p className="text-sm text-muted mb-6">
                           Select the type of project you&apos;re interested in.
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
@@ -358,25 +345,22 @@ export default function ContactPage() {
                                 onClick={() =>
                                   updateField("projectType", pt.value)
                                 }
-                                className={`flex flex-col items-center gap-3 p-5 rounded-xl border text-center transition-all duration-200 cursor-pointer ${
-                                  selected
-                                    ? "border-[#0F9BD0] bg-[#0F9BD0]/10 shadow-[0_0_16px_rgba(15,155,208,0.15)]"
-                                    : "border-white/[0.08] hover:border-white/[0.15] bg-white/[0.02]"
-                                }`}
+                                className={`flex flex-col items-center gap-3 p-5 rounded-xl border text-center transition-all duration-200 cursor-pointer ${selected
+                                    ? "border-accent bg-accent-soft shadow-soft"
+                                    : "border-border hover:border-border-strong bg-surface"
+                                  }`}
                               >
                                 <div
-                                  className={`w-12 h-12 rounded-full flex items-center justify-center transition-colors ${
-                                    selected
-                                      ? "bg-[#0F9BD0] text-white"
-                                      : "bg-white/[0.04] text-[#b9b9b9]"
-                                  }`}
+                                  className={`w-12 h-12 rounded-full flex items-center justify-center transition-colors ${selected
+                                      ? "bg-accent text-white"
+                                      : "bg-surface-muted text-muted"
+                                    }`}
                                 >
                                   <pt.icon size={22} />
                                 </div>
                                 <span
-                                  className={`text-sm font-semibold ${
-                                    selected ? "text-white" : "text-[#b9b9b9]"
-                                  }`}
+                                  className={`text-sm font-semibold ${selected ? "text-foreground" : "text-muted-strong"
+                                    }`}
                                 >
                                   {pt.label}
                                 </span>
@@ -385,7 +369,7 @@ export default function ContactPage() {
                           })}
                         </div>
                         {fieldError("projectType") && (
-                          <p className="text-red-400 text-xs -mt-4 mb-4">
+                          <p className="text-red-600 text-xs -mt-4 mb-4">
                             {fieldError("projectType")}
                           </p>
                         )}
@@ -395,10 +379,10 @@ export default function ContactPage() {
 
                     {step === 3 && (
                       <StepWrapper key="step3">
-                        <h3 className="text-xl font-bold text-white mb-2">
+                        <h3 className="text-xl font-bold text-foreground mb-2">
                           Project details
                         </h3>
-                        <p className="text-sm text-[#b9b9b9] mb-6">
+                        <p className="text-sm text-muted mb-6">
                           Tell us about your budget and what you need.
                         </p>
                         <div className="flex flex-col gap-5">
@@ -409,11 +393,10 @@ export default function ContactPage() {
                                   key={opt}
                                   type="button"
                                   onClick={() => updateField("budget", opt)}
-                                  className={`px-4 py-2.5 rounded-xl border text-sm font-medium text-left transition-all duration-200 cursor-pointer ${
-                                    form.budget === opt
-                                      ? "border-[#0F9BD0] bg-[#0F9BD0]/10 text-white"
-                                      : "border-white/[0.08] text-[#b9b9b9] hover:border-white/[0.15]"
-                                  }`}
+                                  className={`px-4 py-2.5 rounded-xl border text-sm font-semibold text-left transition-all duration-200 cursor-pointer ${form.budget === opt
+                                      ? "border-accent bg-accent-soft text-foreground"
+                                      : "border-border text-muted-strong hover:border-border-strong"
+                                    }`}
                                 >
                                   {opt}
                                 </button>
@@ -434,13 +417,13 @@ export default function ContactPage() {
                               maxLength={1000}
                               className={`${inputClass("message")} resize-none`}
                             />
-                            <span className="text-[10px] text-[#b9b9b9]/40 mt-1 block text-right">
+                            <span className="text-[10px] text-muted/70 mt-1 block text-right">
                               {form.message.length} / 1000
                             </span>
                           </Field>
                         </div>
                         {apiError && (
-                          <p className="text-red-400 text-xs mt-4 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
+                          <p className="text-red-700 text-xs mt-4 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
                             {apiError}
                           </p>
                         )}
@@ -465,28 +448,28 @@ export default function ContactPage() {
                               stiffness: 200,
                               damping: 16,
                             }}
-                            className="w-20 h-20 rounded-full bg-[#0F9BD0]/10 border-2 border-[#0F9BD0] flex items-center justify-center mb-6"
+                            className="w-20 h-20 rounded-full bg-accent-soft border-2 border-accent flex items-center justify-center mb-6"
                           >
                             <motion.div
                               initial={{ scale: 0 }}
                               animate={{ scale: 1 }}
                               transition={{ delay: 0.2 }}
                             >
-                              <Check size={36} className="text-[#0F9BD0]" />
+                              <Check size={36} className="text-accent" />
                             </motion.div>
                           </motion.div>
 
-                          <h3 className="text-2xl font-extrabold text-white mb-3">
+                          <h3 className="text-2xl font-bold text-foreground mb-3">
                             Thank You!
                           </h3>
-                          <p className="text-sm text-[#b9b9b9] leading-relaxed max-w-sm mb-8">
+                          <p className="text-sm text-muted leading-relaxed max-w-sm mb-8">
                             Your message has been received. Our team will review
                             your request and get back to you within 24–48 hours.
                           </p>
 
                           <Link
                             href="/"
-                            className="inline-flex items-center gap-2 bg-[#0F9BD0] hover:bg-[#0c7ea9] text-white font-bold py-3 px-7 rounded-full transition-colors duration-300 shadow-[0_0_20px_rgba(15,155,208,0.25)] cursor-pointer"
+                            className="inline-flex items-center gap-2 bg-accent hover:bg-accent-strong text-white font-bold py-3 px-7 rounded-full transition-colors duration-300 shadow-soft cursor-pointer"
                           >
                             Back to Home
                             <ArrowRight size={16} />
@@ -542,13 +525,13 @@ function Field({
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center gap-2">
-        <span className="text-sm font-medium text-white">{label}</span>
+        <span className="text-sm font-semibold text-foreground">{label}</span>
         {hint && (
-          <span className="text-[10px] text-[#b9b9b9]/50">{hint}</span>
+          <span className="text-[10px] text-muted">{hint}</span>
         )}
       </div>
       {children}
-      {error && <p className="text-red-400 text-xs">{error}</p>}
+      {error && <p className="text-red-600 text-xs">{error}</p>}
     </div>
   );
 }
@@ -565,12 +548,12 @@ function StepNav({
   loading?: boolean;
 }) {
   return (
-    <div className="flex items-center justify-between mt-8 pt-6 border-t border-white/[0.06]">
+    <div className="flex items-center justify-between mt-8 pt-6 border-t border-border">
       {onBack ? (
         <button
           type="button"
           onClick={onBack}
-          className="flex items-center gap-1.5 text-sm font-medium text-[#b9b9b9] hover:text-white transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-foreground transition-colors cursor-pointer"
         >
           <ArrowLeft size={15} />
           Back
@@ -582,7 +565,7 @@ function StepNav({
         type="button"
         onClick={onNext}
         disabled={loading}
-        className="flex items-center gap-2 bg-[#0F9BD0] hover:bg-[#0c7ea9] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-2.5 px-6 rounded-full transition-colors duration-300 shadow-[0_0_16px_rgba(15,155,208,0.25)] cursor-pointer text-sm"
+        className="flex items-center gap-2 bg-accent hover:bg-accent-strong disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-2.5 px-6 rounded-full transition-colors duration-300 shadow-soft cursor-pointer text-sm"
       >
         {loading ? (
           <>

@@ -1,357 +1,171 @@
 "use client";
 
 import Link from "next/link";
-import Typewriter from "typewriter-effect";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import { useRef, useEffect, useCallback } from "react";
+import Typewriter from "typewriter-effect";
+import { ArrowUpRight, MessageCircle, Sparkles } from "lucide-react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
+/** Flip to false to show the portrait in full colour. */
+const PORTRAIT_GRAYSCALE = true;
+
+/**
+ * Background-removed version of `/matembo-image.webp` (transparent studio
+ * background, generated from the original). Swap back to
+ * `/matembo-image.webp` if you prefer the untouched photo.
+ */
+const PORTRAIT_SRC = "/matembo-portrait.webp";
+
+/** Fade the chest/shoulders into the page like the reference. */
+const portraitMask = [
+  "linear-gradient(to top, transparent 0%, #000 32%)", // chest fade
+  "linear-gradient(to right, transparent 0%, #000 11%)", // left edge
+  "linear-gradient(to left, transparent 0%, #000 11%)", // right edge
+].join(", ");
+
 export default function HeroPage() {
   const container = useRef(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  // ── Snow & Stars Canvas ──
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let animationId: number;
-    let width = 0;
-    let height = 0;
-
-    // ── Snowflakes (≥60)
-    const SNOW_COUNT = 80;
-    interface Snowflake {
-      x: number;
-      y: number;
-      r: number;
-      speed: number;
-      wind: number;
-      opacity: number;
-    }
-    const snowflakes: Snowflake[] = [];
-
-    // ── Stars
-    const STAR_COUNT = 45;
-    interface Star {
-      x: number;
-      y: number;
-      r: number;
-      baseOpacity: number;
-      twinkleSpeed: number;
-      phase: number;
-    }
-    const stars: Star[] = [];
-
-    function resize() {
-      width = canvas!.parentElement?.offsetWidth || window.innerWidth;
-      height = canvas!.parentElement?.offsetHeight || window.innerHeight;
-      canvas!.width = width;
-      canvas!.height = height;
-    }
-
-    function initSnow() {
-      snowflakes.length = 0;
-      for (let i = 0; i < SNOW_COUNT; i++) {
-        snowflakes.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: Math.random() * 2.5 + 0.8,
-          speed: Math.random() * 1.2 + 0.3,
-          wind: Math.random() * 0.6 - 0.3,
-          opacity: Math.random() * 0.6 + 0.3,
-        });
-      }
-    }
-
-    function initStars() {
-      stars.length = 0;
-      for (let i = 0; i < STAR_COUNT; i++) {
-        stars.push({
-          x: Math.random() * width,
-          y: Math.random() * height * 0.6, // upper 60% of hero
-          r: Math.random() * 1.4 + 0.4,
-          baseOpacity: Math.random() * 0.5 + 0.3,
-          twinkleSpeed: Math.random() * 0.03 + 0.01,
-          phase: Math.random() * Math.PI * 2,
-        });
-      }
-    }
-
-    function draw(time: number) {
-      ctx!.clearRect(0, 0, width, height);
-
-      // ── Draw stars with twinkling
-      for (const star of stars) {
-        const opacity =
-          star.baseOpacity +
-          Math.sin(time * star.twinkleSpeed + star.phase) * 0.3;
-        const clampedOpacity = Math.max(0.05, Math.min(1, opacity));
-
-        // Outer glow
-        ctx!.beginPath();
-        ctx!.arc(star.x, star.y, star.r * 3, 0, Math.PI * 2);
-        ctx!.fillStyle = `rgba(255, 255, 255, ${clampedOpacity * 0.1})`;
-        ctx!.fill();
-
-        // Core
-        ctx!.beginPath();
-        ctx!.arc(star.x, star.y, star.r, 0, Math.PI * 2);
-        ctx!.fillStyle = `rgba(255, 255, 255, ${clampedOpacity})`;
-        ctx!.fill();
-
-        // Cross sparkle for brighter stars
-        if (star.r > 1) {
-          const sparkleLen = star.r * 2.5 * clampedOpacity;
-          ctx!.strokeStyle = `rgba(255, 255, 255, ${clampedOpacity * 0.4})`;
-          ctx!.lineWidth = 0.5;
-          ctx!.beginPath();
-          ctx!.moveTo(star.x - sparkleLen, star.y);
-          ctx!.lineTo(star.x + sparkleLen, star.y);
-          ctx!.moveTo(star.x, star.y - sparkleLen);
-          ctx!.lineTo(star.x, star.y + sparkleLen);
-          ctx!.stroke();
-        }
-      }
-
-      // ── Draw & update snowflakes
-      for (const flake of snowflakes) {
-        ctx!.beginPath();
-        ctx!.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-        ctx!.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
-        ctx!.fill();
-
-        // Move
-        flake.y += flake.speed;
-        flake.x += flake.wind + Math.sin(time * 0.001 + flake.y * 0.01) * 0.3;
-
-        // Reset when out of bounds
-        if (flake.y > height) {
-          flake.y = -flake.r * 2;
-          flake.x = Math.random() * width;
-        }
-        if (flake.x > width + 5) flake.x = -5;
-        if (flake.x < -5) flake.x = width + 5;
-      }
-
-      animationId = requestAnimationFrame(draw);
-    }
-
-    resize();
-    initSnow();
-    initStars();
-    animationId = requestAnimationFrame(draw);
-
-    window.addEventListener("resize", () => {
-      resize();
-      initStars();
-    });
-
-    return () => {
-      cancelAnimationFrame(animationId);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
 
   useGSAP(
     () => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      tl.from(".hero-sub", {
-        y: 20,
+      tl.from(".hero-badge", {
+        y: 16,
         opacity: 0,
-        duration: 0.8,
-        delay: 0.2,
+        duration: 0.6,
+        delay: 0.15,
       })
         .from(
-          ".hero-title",
-          {
-            y: 40,
-            opacity: 0,
-            duration: 1,
-            stagger: 0.1,
-          },
-          "-=0.4",
+          ".hero-line",
+          { y: 30, opacity: 0, duration: 0.9, stagger: 0.12 },
+          "-=0.35",
         )
+        .from(".hero-p", { y: 16, opacity: 0, duration: 0.7 }, "-=0.45")
+        .from(".hero-actions", { y: 16, opacity: 0, duration: 0.6 }, "-=0.4")
         .from(
-          ".hero-p",
-          {
-            y: 20,
-            opacity: 0,
-            duration: 0.8,
-          },
-          "-=0.5",
+          ".hero-cloud",
+          { opacity: 0, scale: 0.9, duration: 1.3 },
+          "-=0.7",
         )
-        .from(
-          ".hero-btn",
-          {
-            scale: 0.8,
-            opacity: 0,
-            duration: 0.5,
-          },
-          "-=0.3",
-        )
-        .from(
-          ".hero-img",
-          {
-            x: 50,
-            opacity: 0,
-            duration: 1.2,
-          },
-          "-=1",
-        );
+        .from(".hero-img", { opacity: 0, y: 30, duration: 1.1 }, "-=1.1");
     },
     { scope: container },
   );
 
   return (
-    <>
+    <section
+      ref={container}
+      className="relative isolate overflow-hidden bg-[#FAF8F7]"
+    >
+      {/* Soft background gradient */}
       <div
-        ref={container}
-        className="relative md:flex flex-row justify-between items-center min-h-[400px] sm:min-h-[500px] md:min-h-0 bg-black overflow-hidden"
-      >
-        {/* Snow & Stars Canvas */}
-        <canvas
-          ref={canvasRef}
-          className="absolute inset-0 w-full h-full pointer-events-none z-[1]"
-        />
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "linear-gradient(180deg, #FCFAF9 0%, #FAF8F7 60%, #FAF8F7 100%)",
+        }}
+      />
 
-        <div className="relative z-10 flex-1 flex flex-col justify-center md:ml-10 md:justify-start items-center md:items-start pt-12 sm:pt-20 pb-8 sm:pb-10 md:py-5 mb-10 px-4 sm:px-5">
-          <h6 className="hero-sub text-[0.7rem] sm:text-[0.8rem] md:text-[0.85rem] lg:text-[0.9rem] xl:text-[0.95rem] font-bold lg:mt-1 text-center md:text-start text-[#b9b9b9] md:text-[#b9b9b9] tracking-wider bg-[#0F9BD0]/20 py-2.5 sm:py-3 px-4 sm:px-5 rounded-full">
-            Changing Ideas Into Powerful Digital Solutions
-          </h6>
+      {/* ── Copy ── */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-16 pb-4 sm:px-10 lg:flex lg:min-h-[85vh] lg:items-center lg:px-16 lg:py-0">
+        <div className="w-full max-w-xl lg:max-w-[560px]">
+          {/* Badge */}
+          <div className="hero-badge inline-flex w-fit items-center gap-2 rounded-full bg-[#FBE9E2] px-3.5 py-1.5">
+            <Sparkles className="h-3.5 w-3.5 text-[#E8A58F]" strokeWidth={2} />
+            <span className="text-[11px] font-semibold tracking-wide text-[#8A6F66] sm:text-xs">
+              Changing Ideas Into Powerful Digital Solutions
+            </span>
+          </div>
 
-          <h1 className="hero-title text-[2.25rem] sm:text-[3rem] md:text-[3.5rem] lg:text-[4.25rem] xl:text-[5rem] 2xl:text-[5.5rem] font-extrabold text-center md:text-start mb-0 text-white leading-[1.08] tracking-tighter">
-            Transform Your <br className="hidden lg:block" /> Business with
+          {/* Headline */}
+          <h1 className="mt-7 text-[2.5rem] font-semibold leading-[1.08] tracking-[-0.03em] text-[#0E0E0E] sm:text-[3.2rem] lg:text-[3.9rem] xl:text-[4.4rem]">
+            <span className="hero-line block">Transform Your Business with</span>
+            <span className="hero-line mt-1 block pb-2 font-normal italic tracking-[-0.01em] text-[#E8A58F]">
+              <Typewriter
+                options={{
+                  strings: [
+                    "Smart Solutions",
+                    "Intelligent Tech",
+                    "AI&Automation",
+                  ],
+                  autoStart: true,
+                  loop: true,
+                  deleteSpeed: 120,
+                  delay: 120,
+                }}
+              />
+            </span>
           </h1>
-          <h1 className="hero-title text-[#0F9BD0] text-[2.25rem] sm:text-[3rem] md:text-[3.5rem] lg:text-[4.25rem] xl:text-[5rem] 2xl:text-[5.5rem] font-extrabold text-center md:text-start mt-0 leading-[1.08] tracking-tighter">
-            <Typewriter
-              options={{
-                strings: [
-                  "Smart Solutions",
-                  "Intelligent Tech",
-                  "AI&Automation",
-                ],
-                autoStart: true,
-                loop: true,
-                deleteSpeed: 120,
-                delay: 120,
-              }}
-            />
-          </h1>
 
-          <p className="hero-p text-[0.75rem] sm:text-[0.85rem] md:text-[0.95rem] lg:text-[1rem] xl:text-[1.1rem] 2xl:text-[1.15rem] mt-4 sm:mt-6 font-medium text-center md:text-start text-[#b9b9b9] leading-relaxed max-w-[550px] xl:max-w-[620px]">
+          {/* Paragraph */}
+          <p className="hero-p mt-6 max-w-[420px] text-[13px] leading-relaxed text-[#6B6B6B] sm:text-sm">
             Authentication, Roles, and Modern Architecture—engineered for
             high-impact digital experiences from day one.
           </p>
 
-          <div className="hero-btn flex flex-col sm:flex-row gap-4 sm:gap-5 mt-8 sm:mt-10 w-full sm:w-auto">
-            <Link href="/contact">
-              <button className="px-8 sm:px-10 py-3.5 sm:py-4 bg-[#0F9BD0] text-white font-bold block mx-auto md:mx-0 rounded-full hover:scale-105 transition-all duration-300 cursor-pointer shadow-xl shadow-[#0F9BD0]/20 text-sm sm:text-base w-full sm:w-auto">
-                Start a Project{" "}
-                <ArrowRight className="inline-block ml-2 w-5 h-5" />
-              </button>
+          {/* Buttons */}
+          <div className="hero-actions mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-[#111111] px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_-12px_rgba(0,0,0,0.55)] transition-transform duration-200 hover:-translate-y-0.5 sm:px-6"
+            >
+              Start a Project
+              <ArrowUpRight className="h-4 w-4" />
             </Link>
-            <Link href="/portifolio/web-design">
-              <button className="px-8 sm:px-10 py-3.5 sm:py-4 text-white font-bold block mx-auto md:mx-0 rounded-full hover:scale-105 transition-all duration-300 cursor-pointer shadow-xl shadow-[#0F9BD0]/20 hover:border-[#0F9BD0] hover:border-2 text-sm sm:text-base w-full sm:w-auto border border-white/20">
-                View Our Work
-              </button>
+            <Link
+              href="/portfolio/website-design"
+              className="inline-flex items-center gap-2 rounded-full border border-[#E7E5E4] bg-white px-5 py-3 text-sm font-semibold text-[#111111] shadow-sm transition-transform duration-200 hover:-translate-y-0.5 sm:px-6"
+            >
+              View Our Work
+              <MessageCircle className="h-4 w-4" />
             </Link>
           </div>
-        </div>
-
-        {/* Display Hero Image on md screens and above */}
-        <div className="hero-img flex-1 hidden md:flex flex-col items-center justify-center p-5 lg:p-10 mt-5 relative z-10 w-full">
-          <div className="relative flex justify-center items-center w-full max-w-[500px] aspect-square">
-            {/* SVG Blob Background */}
-            <svg
-              className="absolute inset-0 w-full h-full -z-10 drop-shadow-2xl"
-              viewBox="0 0 200 200"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                fill="#ffffff"
-                stroke="#0F9BD0"
-                strokeWidth="5"
-                d="M51.6,-61.6C66.5,-51.2,77.9,-34.5,84,-15.5C90.1,3.5,90.9,24.8,81.1,41.9C71.3,59,50.9,71.9,30,77.6C9.1,83.3,-12.3,81.8,-32.1,74C-51.9,66.2,-70.1,52.1,-79.8,33.5C-89.5,14.9,-90.7,-8.2,-83.4,-27.6C-76.1,-47,-60.3,-62.7,-43.3,-72C-26.3,-81.3,-8.1,-84.2,8.8,-80.6C25.7,-77,42.6,-66.9,51.6,-61.6Z"
-                transform="translate(100 100) scale(0.95)"
-              />
-            </svg>
-
-            {/* Layer 1: Bound entirely perfectly inside the SVG Blob. This handles the bottom parts so they tuck inside. */}
-            <div
-              className="absolute inset-0 w-full h-full flex justify-center items-center pointer-events-none"
-              style={{
-                WebkitMaskImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='black' transform='translate(100 100) scale(0.95)' d='M51.6,-61.6C66.5,-51.2,77.9,-34.5,84,-15.5C90.1,3.5,90.9,24.8,81.1,41.9C71.3,59,50.9,71.9,30,77.6C9.1,83.3,-12.3,81.8,-32.1,74C-51.9,66.2,-70.1,52.1,-79.8,33.5C-89.5,14.9,-90.7,-8.2,-83.4,-27.6C-76.1,-47,-60.3,-62.7,-43.3,-72C-26.3,-81.3,-8.1,-84.2,8.8,-80.6C25.7,-77,42.6,-66.9,51.6,-61.6Z'/%3E%3C/svg%3E")`,
-                WebkitMaskSize: "contain",
-                WebkitMaskPosition: "center",
-                WebkitMaskRepeat: "no-repeat",
-                maskImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='black' transform='translate(100 100) scale(0.95)' d='M51.6,-61.6C66.5,-51.2,77.9,-34.5,84,-15.5C90.1,3.5,90.9,24.8,81.1,41.9C71.3,59,50.9,71.9,30,77.6C9.1,83.3,-12.3,81.8,-32.1,74C-51.9,66.2,-70.1,52.1,-79.8,33.5C-89.5,14.9,-90.7,-8.2,-83.4,-27.6C-76.1,-47,-60.3,-62.7,-43.3,-72C-26.3,-81.3,-8.1,-84.2,8.8,-80.6C25.7,-77,42.6,-66.9,51.6,-61.6Z'/%3E%3C/svg%3E")`,
-                maskSize: "contain",
-                maskPosition: "center",
-                maskRepeat: "no-repeat",
-              }}
-            >
-              <Image
-                src="/hero5_empty.png"
-                alt="Hero Illustration Inner"
-                width={700}
-                height={700}
-                className="w-[95%] h-auto object-contain scale-110 -translate-y-4 translate-x-3 drop-shadow-lg"
-              />
-            </div>
-
-            {/* Layer 2: Top part popping out bounds. Clipped seamlessly at 85% before it reaches the bottom stroke. */}
-            <div
-              className="absolute inset-0 w-full h-full flex justify-center items-center pointer-events-none"
-              style={{
-                clipPath: "polygon(-20% -20%, 120% -20%, 120% 85%, -20% 85%)",
-              }}
-            >
-              <Image
-                src="/hero5_empty.png"
-                alt="Hero Illustration Out of Bounds"
-                width={700}
-                height={700}
-                className="w-[95%] h-auto object-contain scale-110 -translate-y-4 translate-x-3 drop-shadow-lg"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Glowing SVG Bottom Line */}
-        <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-[5] pointer-events-none select-none">
-          <svg
-            className="relative block w-full h-[30px] sm:h-[50px] md:h-[80px]"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 1200 120"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M0,120 L1200,120 L1200,80 Q600,-20 0,80 Z"
-              fill="#242424"
-            />
-            <path
-              d="M0,80 Q600,-20 1200,80"
-              fill="none"
-              stroke="#0F9BD0"
-              strokeWidth="4"
-              filter="drop-shadow(0 0 8px rgba(15,155,208,1))"
-            />
-            <path
-              d="M0,80 Q600,-20 1200,80"
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="1"
-              opacity="0.6"
-            />
-          </svg>
         </div>
       </div>
-    </>
+
+      {/* ── Portrait + cloud ── */}
+      <div className="hero-portrait relative mx-auto mt-4 h-[380px] w-full max-w-[440px] sm:h-[440px] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[54%] lg:max-w-none">
+        <div className="relative h-full w-full">
+          {/* Cloud glow (outer handles position, inner is animated by GSAP) */}
+          <div
+            aria-hidden
+            className="absolute left-1/2 top-[30%] h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 sm:h-[500px] sm:w-[500px] lg:left-[50%] lg:top-[33%] lg:h-[600px] lg:w-[600px]"
+          >
+            <div
+              className="hero-cloud h-full w-full rounded-full blur-[80px]"
+              style={{
+                background:
+                  "radial-gradient(circle at center, rgba(244,178,158,0.55) 0%, rgba(244,178,158,0.22) 40%, transparent 70%)",
+              }}
+            />
+          </div>
+
+          {/* Portrait */}
+          <div className="hero-img absolute inset-0 lg:inset-x-[8%] lg:top-[12%] lg:bottom-0">
+            <Image
+              src={PORTRAIT_SRC}
+              alt="Portrait of a Matembo Tech team member"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 55vw"
+              className="object-contain object-bottom"
+              style={{
+                maskImage: portraitMask,
+                WebkitMaskImage: portraitMask,
+                maskComposite: "intersect",
+                WebkitMaskComposite: "source-in",
+                filter: PORTRAIT_GRAYSCALE
+                  ? "grayscale(1) contrast(1.05)"
+                  : "none",
+              }}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

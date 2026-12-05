@@ -29,27 +29,28 @@ const Toast: React.FC<ToastProps> = ({
 
   return (
     <div className="fixed top-6 right-6 z-[200] animate-in slide-in-from-right-10 fade-in duration-500">
-      <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-4 shadow-2xl flex items-center gap-4 min-w-[300px] backdrop-blur-xl">
+      <div className="bg-surface border border-border rounded-2xl p-4 shadow-lift flex items-center gap-4 min-w-[300px]">
         <div
-          className={`p-2 rounded-full ${type === "success" ? "bg-[#0F9BD0]/20" : "bg-red-500/20"}`}
+          className={`p-2 rounded-full ${type === "success" ? "bg-accent-soft" : "bg-red-50"}`}
         >
           {type === "success" ? (
-            <CheckCircle className="w-6 h-6 text-[#0F9BD0]" />
+            <CheckCircle className="w-6 h-6 text-accent" />
           ) : (
             <CheckCircle className="w-6 h-6 text-red-500 rotate-45" />
           )}
         </div>
 
         <div className="flex-1">
-          <p className="text-white text-sm font-semibold">
+          <p className="text-foreground text-sm font-semibold">
             {type === "success" ? "Success" : "Error"}
           </p>
-          <p className="text-white/60 text-xs">{message}</p>
+          <p className="text-muted text-xs">{message}</p>
         </div>
 
         <button
           onClick={onClose}
-          className="p-1 hover:bg-white/5 rounded-lg transition-colors text-white/40 hover:text-white/70"
+          aria-label="Dismiss notification"
+          className="p-1 hover:bg-surface-muted rounded-lg transition-colors text-muted hover:text-foreground"
         >
           <X className="w-5 h-5" />
         </button>

@@ -20,6 +20,13 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+const stats = [
+  { icon: "/experience.png", alt: "experience", target: "2", label: "Years of Experience", size: 70, height: 49 },
+  { icon: "/icon1.png", alt: "projects", target: "20", label: "Projects Done", size: 50, height: 50 },
+  { icon: "/review.png", alt: "reviews", target: "10", label: "Client Reviews", size: 55, height: 55 },
+  { icon: "/team members.png", alt: "team", target: "2", label: "Team Members", size: 55, height: 55 },
+];
+
 export default function Home() {
   const mainContainer = useRef(null);
 
@@ -105,41 +112,6 @@ export default function Home() {
         ease: "power4.out",
       });
 
-      // FAQ Section Animation
-      gsap.to(".faq-reveal-left", {
-        scrollTrigger: {
-          trigger: ".faq-section",
-          start: "top 80%",
-        },
-        x: 0,
-        opacity: 1,
-        duration: 1,
-        ease: "power3.out",
-      });
-
-      gsap.to(".faq-reveal-right", {
-        scrollTrigger: {
-          trigger: ".faq-section",
-          start: "top 80%",
-        },
-        x: 0,
-        opacity: 1,
-        duration: 1,
-        ease: "power3.out",
-      });
-
-      gsap.from(".faq-item", {
-        scrollTrigger: {
-          trigger: ".faq-section",
-          start: "top 70%",
-        },
-        y: 20,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.1,
-        ease: "power2.out",
-      });
-
       // ReadyToStart Section Animation
       gsap.from(".ready-reveal-item", {
         scrollTrigger: {
@@ -159,29 +131,29 @@ export default function Home() {
   return (
     <div ref={mainContainer}>
       <NavBar />
-      <hr className="w-full border-[#0F9BD0] border-t-1 rounded-full" />
+      <hr className="w-full border-accent/30 border-t" />
       <HeroPage />
 
       {/* Our achievement */}
-      <div className="achievement-section flex flex-col justify-between md:flex-row dark:bg-transparent px-4 sm:px-6 md:px-10 py-10 mx-auto w-full max-w-7xl">
+      <div className="achievement-section flex flex-col justify-between md:flex-row px-4 sm:px-6 md:px-10 py-10 mx-auto w-full max-w-7xl">
         <figure className="achievement-item flex-1">
           <Image
             src="/24113.png"
             alt="Achievement"
             width={700}
             height={700}
-            className="w-full rounded-2xl hover:scale-105 transition duration-1000 mb-5"
+            className="w-full rounded-2xl border border-border shadow-soft hover:scale-105 transition duration-1000 mb-5"
           />
         </figure>
 
         <div className="achievement-item flex-1 lg:ml-10">
-          <h2 className="text-[2.25rem] sm:text-[3rem] font-extrabold text-[#FFFFFF] leading-tight mb-4">
+          <h2 className="text-[2.25rem] sm:text-[3rem] font-bold text-foreground leading-tight mb-4">
             Our Achievement
           </h2>
-          <div className="w-[60px] h-1 bg-[#0F9BD0] rounded-full mb-6" />
-          <p className="text-[1rem] text-[#b9b9b9] mt-3 text-sm/7">
+          <div className="w-[60px] h-1 bg-accent rounded-full mb-6" />
+          <p className="text-[1rem] text-muted-strong mt-3 text-sm/7">
             From its early beginnings,{" "}
-            <strong className="text-white font-semibold italic">
+            <strong className="text-foreground font-semibold italic">
               Matembo Tech
             </strong>{" "}
             was driven by a single bold vision: to empower individuals and
@@ -192,103 +164,71 @@ export default function Home() {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-10">
-            <div className="flex items-center gap-4 bg-[#ffffff] border-2 border-[#0F9BD0] rounded-md p-3 sm:p-4">
-              <Image
-                src="/experience.png"
-                alt="experience"
-                width={70}
-                height={70}
-                className="w-[70px]"
-              />
-              <div className="flex flex-col">
-                <p className="text-[#0F9BD0] font-extrabold text-[2.5rem] leading-none mb-1">
-                  <span className="counter" data-target="2">
-                    0
-                  </span>
-                  +
-                </p>
-                <p className="text-[#181818] text-[0.7rem] font-semibold uppercase tracking-wider">
-                  Years of Experience
-                </p>
+            {stats.slice(0, 2).map((stat) => (
+              <div
+                key={stat.label}
+                className="flex items-center gap-4 bg-surface border border-border shadow-soft rounded-xl p-3 sm:p-4"
+              >
+                <Image
+                  src={stat.icon}
+                  alt={stat.alt}
+                  width={stat.size}
+                  height={stat.height}
+                  style={{ width: stat.size, height: stat.height }}
+                />
+                <div className="flex flex-col">
+                  <p className="text-accent font-bold text-[2.5rem] leading-none mb-1">
+                    <span className="counter" data-target={stat.target}>
+                      0
+                    </span>
+                    +
+                  </p>
+                  <p className="text-muted-strong text-[0.7rem] font-semibold uppercase tracking-wider">
+                    {stat.label}
+                  </p>
+                </div>
               </div>
-            </div>
-
-            <div className="flex items-center gap-4 bg-[#ffffff] border-2 border-[#0F9BD0] rounded-md p-3 sm:p-4">
-              <Image
-                src="/icon1.png"
-                alt="projects"
-                width={50}
-                height={50}
-                className="w-[50px]"
-              />
-              <div className="flex flex-col">
-                <p className="text-[#0F9BD0] font-extrabold text-[2.5rem] leading-none mb-1">
-                  <span className="counter" data-target="20">
-                    0
-                  </span>
-                  +
-                </p>
-                <p className="text-[#181818] text-[0.7rem] font-semibold uppercase tracking-wider">
-                  Projects Done
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-4">
-            <div className="flex items-center gap-4 bg-[#ffffff] border-2 border-[#0F9BD0] rounded-md p-3 sm:p-4">
-              <Image
-                src="/review.png"
-                alt="reviews"
-                width={55}
-                height={55}
-                className="w-[55px]"
-              />
-              <div className="flex flex-col">
-                <p className="text-[#0F9BD0] font-extrabold text-[2.5rem] leading-none mb-1">
-                  <span className="counter" data-target="10">
-                    0
-                  </span>
-                  +
-                </p>
-                <p className="text-[#181818] text-[0.7rem] font-semibold uppercase tracking-wider">
-                  Client Reviews
-                </p>
+            {stats.slice(2).map((stat) => (
+              <div
+                key={stat.label}
+                className="flex items-center gap-4 bg-surface border border-border shadow-soft rounded-xl p-3 sm:p-4"
+              >
+                <Image
+                  src={stat.icon}
+                  alt={stat.alt}
+                  width={stat.size}
+                  height={stat.height}
+                  style={{ width: stat.size, height: stat.height }}
+                />
+                <div className="flex flex-col">
+                  <p className="text-accent font-bold text-[2.5rem] leading-none mb-1">
+                    <span className="counter" data-target={stat.target}>
+                      0
+                    </span>
+                    +
+                  </p>
+                  <p className="text-muted-strong text-[0.7rem] font-semibold uppercase tracking-wider">
+                    {stat.label}
+                  </p>
+                </div>
               </div>
-            </div>
-
-            <div className="flex items-center gap-4 bg-[#ffffff] border-2 border-[#0F9BD0] rounded-md p-3 sm:p-4">
-              <Image
-                src="/team members.png"
-                alt="team"
-                width={55}
-                height={55}
-                className="w-[55px]"
-              />
-              <div className="flex flex-col">
-                <p className="text-[#0F9BD0] font-extrabold text-[2.5rem] leading-none mb-1">
-                  <span className="counter" data-target="2">
-                    0
-                  </span>
-                  +
-                </p>
-                <p className="text-[#181818] text-[0.7rem] font-semibold uppercase tracking-wider">
-                  Team Members
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
 
       {/* About us */}
-      <div className="about-section flex flex-col justify-between md:flex-row dark:bg-transparent px-4 sm:px-6 md:px-10 py-10 mx-auto w-full max-w-7xl overflow-hidden">
+      <div className="about-section flex flex-col justify-between md:flex-row px-4 sm:px-6 md:px-10 py-10 mx-auto w-full max-w-7xl overflow-hidden">
         <div className="about-content flex-1">
-          <h2 className="text-[2.25rem] sm:text-[3rem] font-extrabold text-[#FFFFFF] leading-tight mb-4">
+          <h2 className="text-[2.25rem] sm:text-[3rem] font-bold text-foreground leading-tight mb-4">
             About Our Company
           </h2>
-          <div className="w-[60px] h-1 bg-[#0F9BD0] rounded-full mb-6" />
-          <p className="text-[1rem] text-[#b9b9b9] mt-3 text-sm/7">
+          <div className="w-[60px] h-1 bg-accent rounded-full mb-6" />
+          <p className="text-[1rem] text-muted-strong mt-3 text-sm/7">
             Matembo Tech is a technology company built around one clear goal:
             using smart, scalable digital solutions to solve real-world
             challenges. We specialize in software development, AI automation,
@@ -299,7 +239,10 @@ export default function Home() {
           </p>
 
           <div className="flex justify-start gap-10 mt-5">
-            <Link href="/about" className="text-[#0F9BD0] font-bold rounded-lg cursor-pointer transition duration-700 hover:scale-110">
+            <Link
+              href="/about"
+              className="text-accent font-bold rounded-lg cursor-pointer transition duration-700 hover:scale-110 inline-flex items-center"
+            >
               Read More <ArrowRight className="inline-block ml-2 w-5 h-5" />
             </Link>
           </div>
@@ -311,7 +254,7 @@ export default function Home() {
             alt="About us"
             width={400}
             height={400}
-            className="w-[90%] block mx-auto rounded-xl hover:scale-105 transition duration-1000 lg:ml-5"
+            className="w-[90%] block mx-auto rounded-xl border border-border shadow-soft hover:scale-105 transition duration-1000 lg:ml-5"
           />
         </figure>
       </div>

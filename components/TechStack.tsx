@@ -94,10 +94,10 @@ const MarqueeRow = ({
     <div
       className={`flex gap-12 items-center whitespace-nowrap min-w-full shrink-0 ${direction === "left" ? "animate-marquee-left" : "animate-marquee-right"}`}
     >
-      {items.map((tech, idx) => (
+      {[...items, ...items].map((tech, idx) => (
         <div
           key={`${tech.name}-${idx}`}
-          className="flex items-center gap-2.5 sm:gap-4 px-3 sm:px-6 py-2 sm:py-3 bg-[#ffffff05] rounded-xl border border-[#ffffff10] backdrop-blur-sm hover:border-[#0F9BD0]/50 transition-colors duration-300"
+          className="flex items-center gap-2.5 sm:gap-4 px-3 sm:px-6 py-2 sm:py-3 bg-surface rounded-xl border border-border shadow-soft hover:border-accent/50 transition-colors duration-300"
         >
           <Image
             src={tech.icon}
@@ -106,23 +106,9 @@ const MarqueeRow = ({
             height={40}
             className="object-contain w-7 h-7 sm:w-10 sm:h-10"
           />
-          <span className="text-white font-medium text-sm sm:text-lg">{tech.name}</span>
-        </div>
-      ))}
-      {/* Duplicate for seamless loop */}
-      {items.map((tech, idx) => (
-        <div
-          key={`${tech.name}-dup-${idx}`}
-          className="flex items-center gap-2.5 sm:gap-4 px-3 sm:px-6 py-2 sm:py-3 bg-[#ffffff05] rounded-xl border border-[#ffffff10] backdrop-blur-sm hover:border-[#0F9BD0]/50 transition-colors duration-300"
-        >
-          <Image
-            src={tech.icon}
-            alt={tech.name}
-            width={40}
-            height={40}
-            className="object-contain w-7 h-7 sm:w-10 sm:h-10"
-          />
-          <span className="text-white font-medium text-sm sm:text-lg">{tech.name}</span>
+          <span className="text-foreground font-semibold text-sm sm:text-lg">
+            {tech.name}
+          </span>
         </div>
       ))}
     </div>
@@ -134,16 +120,16 @@ export default function TechStack() {
   const row2 = technologies.slice(10, 20);
 
   return (
-    <section className="tech-stack-section py-12 sm:py-16 lg:py-24 px-4 overflow-hidden bg-[#242424]">
+    <section className="tech-stack-section py-12 sm:py-16 lg:py-24 px-4 overflow-hidden bg-surface-muted border-y border-border">
       <div className="max-w-7xl mx-auto text-center mb-10 sm:mb-14 lg:mb-20 px-2">
-        <h6 className="tech-title-small text-[0.85rem] font-semibold text-[#0F9BD0] tracking-[0.2em] uppercase mb-4">
+        <h6 className="tech-title-small text-[0.85rem] font-semibold text-accent tracking-[0.2em] uppercase mb-4">
           Tech Stack
         </h6>
-        <h2 className="tech-title-main text-[2.25rem] sm:text-[3.5rem] font-extrabold text-white leading-tight mb-4 tracking-tighter">
-          Powerful Languages & Tools
+        <h2 className="tech-title-main text-[2.25rem] sm:text-[3.5rem] font-bold text-foreground leading-tight mb-4 tracking-tighter">
+          Powerful Languages &amp; Tools
         </h2>
-        <div className="w-[100px] h-1 bg-[#0F9BD0] rounded-full mx-auto mb-6" />
-        <p className="tech-description text-[#b9b9b9] text-center text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+        <div className="w-[100px] h-1 bg-accent rounded-full mx-auto mb-6" />
+        <p className="tech-description text-muted-strong text-center text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
           We use industry-leading technologies and modern tools to build secure,
           scalable, and high-performance digital solutions tailored to your
           needs.

@@ -1,15 +1,12 @@
 import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
 import { NextRequest, NextResponse } from "next/server";
+import { getContactServiceEnv } from "@/lib/env";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-const resendApiKey = process.env.RESEND_API_KEY!;
-const resendFrom = process.env.RESEND_FROM_EMAIL!;
-const resendTo = process.env.RESEND_TO_EMAIL!;
-
-const supabase = createClient(supabaseUrl, supabaseServiceKey);
-const resend = new Resend(resendApiKey);
+const NOT_CONFIGURED_BODY = {
+  success: false,
+  error: "Contact service is not configured",
+} as const;
 
 function buildEmailHtml(data: {
   name: string;
@@ -29,9 +26,9 @@ function buildEmailHtml(data: {
   return `<!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"></head>
-<body style="font-family: system-ui, sans-serif; background: #f5f5f5; padding: 24px;">
+<body style="font-family: Montserrat, system-ui, sans-serif; background: #f5f5f5; padding: 24px;">
   <div style="max-width: 560px; margin: 0 auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
-    <div style="background: #0F9BD0; padding: 24px 28px;">
+    <div style="background: #E8A58F; padding: 24px 28px;">
       <h2 style="color: #fff; margin: 0; font-size: 18px;">New Contact Submission</h2>
       <p style="color: rgba(255,255,255,0.75); margin: 4px 0 0; font-size: 13px;">${typeLabel} — from ${data.name}</p>
     </div>
@@ -71,6 +68,14 @@ function buildEmailHtml(data: {
 }
 
 export async function POST(request: NextRequest) {
+  // Validate configuration before reading or parsing the request body so a
+  // misconfigured deployment returns a controlled response instead of a crash.
+  const env = getContactServiceEnv();
+
+  if (!env) {
+    return NextResponse.json(NOT_CONFIGURED_BODY, { status: 503 });
+  }
+
   try {
     const body = await request.json();
     const { name, email, phone, project_type, budget, message } = body;
@@ -93,6 +98,8 @@ export async function POST(request: NextRequest) {
     }
 
     // 1. Save to Supabase
+    const supabase = createClient(env.supabaseUrl, env.supabaseServiceKey);
+
     const { error: dbError } = await supabase.from("messages").insert({
       name,
       email,
@@ -113,9 +120,11 @@ export async function POST(request: NextRequest) {
 
     // 2. Send email via Resend
     try {
+      const resend = new Resend(env.resendApiKey);
+
       await resend.emails.send({
-        from: `Matembo Tech <${resendFrom}>`,
-        to: [resendTo],
+        from: `Matembo Tech <${env.resendFrom}>`,
+        to: [env.resendTo],
         replyTo: email,
         subject: `New Contact: ${project_type} from ${name}`,
         html: buildEmailHtml({ name, email, phone, project_type, budget, message }),

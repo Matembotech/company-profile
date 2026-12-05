@@ -1,8 +1,6 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 import { Plus, Minus } from "lucide-react";
 
 interface FAQItem {
@@ -49,7 +47,6 @@ const faqs: FAQItem[] = [
 ];
 
 export default function FAQ() {
-  // ✅ Fix 1: Type must allow null so toggling closed works
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleAccordion = (index: number) => {
@@ -57,50 +54,60 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" className="flex flex-col lg:flex-row gap-8 lg:gap-12 px-4 sm:px-6 py-12 sm:py-16 max-w-7xl mx-auto">
+    <section
+      id="faq"
+      className="flex flex-col lg:flex-row gap-8 lg:gap-12 px-4 sm:px-6 py-12 sm:py-16 max-w-7xl mx-auto"
+    >
       {/* Left Side: Image */}
-      <div className="relative lg:w-1/2 w-full min-h-[280px] sm:min-h-[350px] lg:min-h-[400px]">
+      <div className="relative lg:w-1/2 w-full min-h-[280px] sm:min-h-[350px] lg:min-h-[400px] rounded-2xl overflow-hidden border border-border shadow-soft">
         <Image
           src="/faqimages.jpg"
           alt="FAQ illustration"
           fill
-          className="object-cover rounded-2xl opacity-40 hover:opacity-100 transition duration-1000 cursor-pointer"
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="object-cover"
         />
-        <div className="absolute top-3 left-3 mt-6 sm:mt-10">
-          <h1 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-white">Need Help?</h1>
-          <h1 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-white">Start Here...</h1>
+        <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/35 to-transparent" />
+        <div className="absolute bottom-6 left-5 right-5 sm:bottom-10 sm:left-8">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+            Need Help?
+            <br />
+            Start Here...
+          </h2>
         </div>
       </div>
 
       {/* Right Side: Accordion */}
       <div className="lg:w-1/2 w-full flex flex-col gap-4">
-        <p className="text-sm font-semibold uppercase tracking-widest text-[#0F9BD0]">
+        <p className="text-sm font-semibold uppercase tracking-widest text-accent">
           Common Questions
         </p>
-        <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4 sm:mb-6">
+        <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-4 sm:mb-6">
           Frequently Asked Questions
         </h2>
 
         <div className="flex flex-col gap-3">
           {faqs.map((faq, index) => (
-            <div key={index} className="overflow-hidden bg-[#1E2939] shadow-sm">
-              {/*Fix 2: Button with visible text styles */}
+            <div
+              key={index}
+              className="overflow-hidden bg-surface border border-border rounded-xl shadow-soft"
+            >
               <button
                 onClick={() => toggleAccordion(index)}
-                className="w-full flex items-center justify-between p-4 sm:p-5 text-left text-white font-medium text-sm sm:text-base"
+                className="w-full flex items-center justify-between p-4 sm:p-5 text-left text-foreground font-semibold text-sm sm:text-base hover:bg-surface-muted transition-colors"
+                aria-expanded={openIndex === index}
               >
-                <span className="text-white">{faq.question}</span>
+                <span className="text-foreground pr-4">{faq.question}</span>
                 {openIndex === index ? (
-                  <Minus className="w-5 h-5 flex-shrink-0 text-white" />
+                  <Minus className="w-5 h-5 flex-shrink-0 text-accent" />
                 ) : (
-                  <Plus className="w-5 h-5 flex-shrink-0 text-white" />
+                  <Plus className="w-5 h-5 flex-shrink-0 text-muted" />
                 )}
               </button>
 
-              {/*Fix 3: Answer visible when open */}
               {openIndex === index && (
-                <div className="px-5 pb-5 text-white  text-sm leading-relaxed bg-[#1E2939]">
-                  <hr className="w-[100%] border-white border-t-1 rounded-full mb-2 " />
+                <div className="px-5 pb-5 text-muted-strong text-sm leading-relaxed">
+                  <hr className="w-full border-border mb-3" />
                   {faq.answer}
                 </div>
               )}

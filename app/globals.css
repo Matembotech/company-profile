@@ -1,10 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --background: #242424;
-  --foreground: #d1d5dc;
+  /* ── Core surfaces ── */
+  --background: #fafaf9; /* warm off-white page */
+  --surface: #ffffff; /* cards, panels */
+  --surface-muted: #f5f5f4; /* alternating bands, subtle fills */
+  --surface-sunken: #f0efed; /* inputs, wells */
 
-  /* Typographic Scale */
+  /* ── Text ── */
+  --foreground: #0f172a; /* primary text */
+  --muted: #64748b; /* secondary text */
+  --muted-strong: #475569; /* body copy on white */
+
+  /* ── Lines & accents ── */
+  --border: #e7e5e4;
+  --border-strong: #d6d3d1;
+  --accent: #e8a58f;
+  --accent-strong: #d98e78;
+  --accent-soft: #fbe9e2;
+
+  /* ── Typographic scale ── */
   --font-size-xs: 0.75rem; /* 12px */
   --font-size-sm: 0.875rem; /* 14px */
   --font-size-base: 1rem; /* 16px */
@@ -18,13 +33,38 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-sunken: var(--surface-sunken);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-muted-strong: var(--muted-strong);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
 
-  /* Custom Letter Spacing */
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --font-serif: var(--font-montserrat), system-ui, sans-serif;
+  --font-mono: var(--font-montserrat), system-ui, sans-serif;
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+  --font-body: var(--font-montserrat), system-ui, sans-serif;
+
+  /* Display title scale (hero only) */
+  --text-mega: clamp(2.5rem, 7.5vw, 6rem);
+  --text-mega--line-height: 0.95;
+  --text-mega--letter-spacing: -0.02em;
+
+  /* Custom letter spacing */
   --letter-spacing-tighter: -0.05em;
   --letter-spacing-tight: -0.02em;
+
+  /* Soft elevation replaces glassmorphism */
+  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 24px -12px rgba(15, 23, 42, 0.12);
+  --shadow-lift: 0 2px 4px rgba(15, 23, 42, 0.04),
+    0 18px 40px -20px rgba(15, 23, 42, 0.18);
 }
 
 /* ── Base responsive reset ── */
@@ -32,6 +72,7 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  border-color: var(--border);
 }
 
 html {
@@ -40,12 +81,73 @@ html {
 }
 
 body {
+  background-color: var(--background);
+  color: var(--foreground);
   line-height: 1.6;
   letter-spacing: -0.011em;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-img,
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+}
+
+code,
+kbd,
+samp,
+pre,
+svg text,
+canvas {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+}
+
+/* Keep every third-party Reshaped surface on the same family */
+html [data-rs-theme] {
+  --rs-font-family-title: var(--font-montserrat), system-ui, sans-serif;
+  --rs-font-family-body: var(--font-montserrat), system-ui, sans-serif;
+  --rs-font-family-monospace: var(--font-montserrat), system-ui, sans-serif;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Single opacity fade used by the About hero */
+@keyframes about-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.about-fade {
+  animation: about-fade 400ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-fade {
+    animation: none;
+  }
+}
+
+img {
+  max-width: 100%;
+}
+
 video,
 svg {
   max-width: 100%;
@@ -66,8 +168,8 @@ h6 {
 }
 
 p {
-  line-height: 1.625; /* equivalent to leading-relaxed */
-  margin-bottom: 1.25rem; /* equivalent to mb-5 */
+  line-height: 1.625;
+  margin-bottom: 1.25rem;
 }
 
 p:last-child {
@@ -94,22 +196,22 @@ p:last-child {
   }
 }
 
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #242424;
-    --foreground: #d1d5dc;
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 
-@keyframes marquee-left {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
 @keyframes marquee-right {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
 
 .animate-marquee-left {
@@ -132,5 +234,12 @@ p:last-child {
   }
   .animate-marquee-right {
     animation-duration: 25s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
   }
 }

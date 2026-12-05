@@ -16,7 +16,7 @@
 | Booking    | Cal.com embed                                                            |
 | Animation  | GSAP (ScrollTrigger), Framer Motion                                       |
 | UI         | Reshaped, Lucide React, Font Awesome                                      |
-| Fonts      | Mona Sans (local), Geist                                                  |
+| Fonts      | Montserrat (next/font, self-hosted)                                        |
 
 ---
 
@@ -54,7 +54,6 @@ matembo-company/
 │   │   ├── ReadyToStart.tsx  # CTA section
 │   │   ├── Services.tsx      # Services overview
 │   │   └── TechStack.tsx     # Tech stack showcase
-│   ├── fonts/                # Mona Sans (woff2)
 │   ├── icons/                # SVG icon library
 │   ├── public/               # Static assets & images
 │   ├── next.config.ts
@@ -87,7 +86,7 @@ matembo-company/
 - **Booking** — Cal.com modal integration for scheduling calls
 - **Responsive** — Mobile sidebar navigation, fully adaptive layout
 - **Animations** — GSAP ScrollTrigger reveal animations, Framer Motion transitions
-- **Dark Theme** — Custom dark UI with `#242424` background and accent `#0F9BD0`
+- **Dark Theme** — Custom dark UI with `#242424` background and accent `#E8A58F`
 
 ### Backend
 - **Authentication** — JWT-based auth with local (email/password) and Google OAuth strategies
