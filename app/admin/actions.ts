@@ -1,8 +1,14 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
+import {
+  checkLoginRateLimit,
+  clearLoginRateLimit,
+  recordLoginFailure,
+} from "@/lib/admin/rate-limit";
 import { getSafeAdminNext } from "@/lib/admin/url";
 import {
   getAdminAuthEnv,
@@ -16,6 +22,33 @@ export type LoginState = { error: string } | null;
 const INVALID_CREDENTIALS = "Invalid email or password.";
 const NOT_CONFIGURED =
   "Admin access is not configured. Contact the site administrator.";
+
+/**
+ * Build a limiter key from the client address and the submitted email.
+ * Falls back to a shared key when the proxy does not provide an address.
+ */
+async function getLoginRateLimitKey(email: string): Promise<string> {
+  const requestHeaders = await headers();
+  const forwarded = requestHeaders.get("x-forwarded-for");
+  const address =
+    forwarded?.split(",")[0]?.trim() ||
+    requestHeaders.get("x-real-ip")?.trim() ||
+    "unknown";
+
+  return `${address}:${email.toLowerCase()}`;
+}
+
+function rateLimitMessage(retryAfterSeconds: number): string {
+  const minutes = Math.ceil(retryAfterSeconds / 60);
+
+  if (retryAfterSeconds < 60) {
+    return "Too many sign-in attempts. Try again in less than a minute.";
+  }
+
+  return `Too many sign-in attempts. Try again in ${minutes} minute${
+    minutes === 1 ? "" : "s"
+  }.`;
+}
 
 /**
  * Sign in with Supabase Auth, then re-check the email allowlist against the
@@ -40,7 +73,15 @@ export async function loginAction(
     return { error: NOT_CONFIGURED };
   }
 
+  const rateLimitKey = await getLoginRateLimitKey(email);
+  const limit = checkLoginRateLimit(rateLimitKey);
+
+  if (!limit.allowed) {
+    return { error: rateLimitMessage(limit.retryAfterSeconds) };
+  }
+
   if (!isAllowedAdminEmail(email)) {
+    recordLoginFailure(rateLimitKey);
     return { error: INVALID_CREDENTIALS };
   }
 
@@ -62,6 +103,7 @@ export async function loginAction(
   });
 
   if (error) {
+    recordLoginFailure(rateLimitKey);
     return { error: INVALID_CREDENTIALS };
   }
 
@@ -69,9 +111,11 @@ export async function loginAction(
 
   if (!data.user?.email || !isAllowedAdminEmail(data.user.email)) {
     await supabase.auth.signOut();
+    recordLoginFailure(rateLimitKey);
     return { error: INVALID_CREDENTIALS };
   }
 
+  clearLoginRateLimit(rateLimitKey);
   revalidatePath("/admin", "layout");
   redirect(next);
 }

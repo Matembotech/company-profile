@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
-import { Resend } from "resend";
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { getContactEnvResult } from "@/lib/env";
+import { notifyAdminsOfInquiry } from "@/lib/admin/push-notifications";
 
 const NOT_CONFIGURED_BODY = {
   success: false,
@@ -14,65 +14,6 @@ function getSafeErrorMessage(error: unknown): string {
   }
 
   return "Unknown error";
-}
-
-function buildEmailHtml(data: {
-  name: string;
-  email: string;
-  phone: string;
-  project_type: string;
-  budget: string;
-  message: string;
-}) {
-  const typeLabel =
-    data.project_type === "website"
-      ? "Website Design"
-      : data.project_type === "app"
-        ? "App Design"
-        : "Graphics Design";
-
-  return `<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"></head>
-<body style="font-family: Montserrat, system-ui, sans-serif; background: #f5f5f5; padding: 24px;">
-  <div style="max-width: 560px; margin: 0 auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
-    <div style="background: #E8A58F; padding: 24px 28px;">
-      <h2 style="color: #fff; margin: 0; font-size: 18px;">New Contact Submission</h2>
-      <p style="color: rgba(255,255,255,0.75); margin: 4px 0 0; font-size: 13px;">${typeLabel} — from ${data.name}</p>
-    </div>
-    <div style="padding: 24px 28px;">
-      <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-        <tr>
-          <td style="padding: 10px 0; color: #666; width: 120px; font-weight: 600;">Name</td>
-          <td style="padding: 10px 0; color: #111;">${data.name}</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px 0; color: #666; font-weight: 600;">Email</td>
-          <td style="padding: 10px 0; color: #111;"><a href="mailto:${data.email}">${data.email}</a></td>
-        </tr>
-        <tr>
-          <td style="padding: 10px 0; color: #666; font-weight: 600;">Phone</td>
-          <td style="padding: 10px 0; color: #111;">${data.phone || "—"}</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px 0; color: #666; font-weight: 600;">Project Type</td>
-          <td style="padding: 10px 0; color: #111;">${typeLabel}</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px 0; color: #666; font-weight: 600;">Budget</td>
-          <td style="padding: 10px 0; color: #111;">${data.budget}</td>
-        </tr>
-      </table>
-      <hr style="border: none; border-top: 1px solid #eee; margin: 16px 0;">
-      <p style="color: #666; font-weight: 600; margin: 0 0 8px; font-size: 14px;">Message</p>
-      <p style="color: #333; margin: 0; line-height: 1.6; font-size: 14px; white-space: pre-wrap;">${data.message}</p>
-    </div>
-    <div style="background: #fafafa; padding: 16px 28px; border-top: 1px solid #eee;">
-      <p style="color: #999; font-size: 11px; margin: 0;">Sent via Matembo Tech Contact Form</p>
-    </div>
-  </div>
-</body>
-</html>`;
 }
 
 export async function POST(request: NextRequest) {
@@ -119,7 +60,7 @@ export async function POST(request: NextRequest) {
     // 1. Save to Supabase
     const supabase = createClient(env.supabaseUrl, env.supabaseServiceKey);
 
-    const { error: dbError } = await supabase
+    const { data: inquiry, error: dbError } = await supabase
       .from("contact_submissions")
       .insert({
         full_name: name,
@@ -129,7 +70,9 @@ export async function POST(request: NextRequest) {
         budget,
         message,
         status: "new",
-      });
+      })
+      .select("id, full_name")
+      .single();
 
     if (dbError) {
       const dbDiagnostic: Record<string, unknown> = {
@@ -153,39 +96,20 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 2. Send email via Resend
     try {
-      const resend = new Resend(env.resendApiKey);
-
-      const { error: emailError } = await resend.emails.send({
-        from: `Matembo Tech <${env.resendFrom}>`,
-        to: [env.resendTo],
-        replyTo: email,
-        subject: `New Contact: ${project_type} from ${name}`,
-        html: buildEmailHtml({ name, email, phone, project_type, budget, message }),
+      after(async () => {
+        try {
+          await notifyAdminsOfInquiry(
+            supabase,
+            inquiry.id,
+            inquiry.full_name ?? null,
+          );
+        } catch {
+          console.error("[Contact API] Push notification task failed.");
+        }
       });
-
-      if (emailError) {
-        const emailDiagnostic: Record<string, unknown> = {
-          message: emailError.message,
-        };
-
-        if (emailError.name) {
-          emailDiagnostic.code = emailError.name;
-        }
-
-        if (emailError.statusCode !== null) {
-          emailDiagnostic.status = emailError.statusCode;
-        }
-
-        console.error("[Contact API] Resend email error:", emailDiagnostic);
-      }
-    } catch (error) {
-      // Log but don't fail — data is already saved.
-      console.error(
-        "[Contact API] Resend email exception:",
-        getSafeErrorMessage(error),
-      );
+    } catch {
+      console.error("[Contact API] Push notification task could not be scheduled.");
     }
 
     return NextResponse.json({ success: true });

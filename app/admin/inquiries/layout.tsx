@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import { logoutAction } from "@/app/admin/actions";
+import AdminInstallExperience from "@/components/admin/AdminInstallExperience";
+import PushNotificationSettings from "@/components/admin/PushNotificationSettings";
 import { requireAdmin } from "@/lib/admin/session";
 
 export const dynamic = "force-dynamic";
@@ -13,9 +15,9 @@ export default async function AdminInquiriesLayout({
   const session = await requireAdmin();
 
   return (
-    <div className="min-h-screen bg-[#F8F7F4]">
+    <div className="min-h-screen bg-[#F8F7F4] pb-[env(safe-area-inset-bottom)]">
       <header className="border-b border-[#e7e5e4] bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <Link
             href="/admin/inquiries"
             className="inline-flex items-center gap-2.5 text-[#0f172a]"
@@ -36,7 +38,8 @@ export default async function AdminInquiriesLayout({
             </span>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <AdminInstallExperience />
             <span
               className="max-w-[220px] truncate text-sm text-[#475569]"
               title={session.email}
@@ -55,7 +58,10 @@ export default async function AdminInquiriesLayout({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-6xl px-4 pt-6 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 sm:pt-8 lg:px-8">
+        <div className="mb-6">
+          <PushNotificationSettings />
+        </div>
         {children}
       </main>
     </div>

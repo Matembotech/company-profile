@@ -1,11 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import ContactActions from "@/components/admin/ContactActions";
+import StatusUpdateForm from "@/components/admin/StatusUpdateForm";
+import { normalizeTanzanianPhoneNumber } from "@/lib/admin/contact-links";
 import {
   formatInquiryDate,
   getProjectTypeLabel,
   getStatusClasses,
   getStatusLabel,
+  isUuid,
 } from "@/lib/admin/inquiries";
 import { requireAdmin } from "@/lib/admin/session";
 import { getSafeAdminNext } from "@/lib/admin/url";
@@ -33,9 +37,6 @@ type InquiryDetailPageProps = {
   }>;
 };
 
-const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 export default async function InquiryDetailPage({
   params,
   searchParams,
@@ -46,7 +47,7 @@ export default async function InquiryDetailPage({
   const query = await searchParams;
   const backHref = getSafeAdminNext(query.from);
 
-  if (!UUID_PATTERN.test(id)) {
+  if (!isUuid(id)) {
     notFound();
   }
 
@@ -71,20 +72,42 @@ export default async function InquiryDetailPage({
   }
 
   const inquiry = data as InquiryDetail;
+  const isNew = inquiry.status === "new";
+  const normalizedPhone = normalizeTanzanianPhoneNumber(inquiry.phone);
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-5 sm:space-y-6">
       <div>
         <Link
           href={backHref}
-          className="text-sm font-medium text-[#475569] hover:text-[#0057FF]"
+          className="inline-flex min-h-11 items-center text-sm font-medium text-[#475569] hover:text-[#0057FF]"
         >
           ← Back to inquiries
         </Link>
       </div>
 
+      {isNew ? (
+        <div
+          role="status"
+          className="flex items-start gap-3 rounded-lg border border-[#bfdbfe] bg-[#eff6ff] p-4"
+        >
+          <span
+            aria-hidden="true"
+            className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#0057FF]"
+          />
+          <div>
+            <p className="text-sm font-semibold text-[#1d4ed8]">
+              New inquiry
+            </p>
+            <p className="mt-0.5 text-sm text-[#1d4ed8]">
+              This customer has not been contacted yet.
+            </p>
+          </div>
+        </div>
+      ) : null}
+
       <header className="rounded-lg border border-[#e7e5e4] bg-white p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h1 className="break-words text-2xl font-bold tracking-tight text-[#0f172a]">
               {inquiry.full_name}
@@ -104,6 +127,11 @@ export default async function InquiryDetailPage({
             {getStatusLabel(inquiry.status)}
           </span>
         </div>
+
+        <StatusUpdateForm
+          inquiryId={inquiry.id}
+          currentStatus={inquiry.status}
+        />
       </header>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -117,15 +145,15 @@ export default async function InquiryDetailPage({
           >
             Contact
           </h2>
-          <dl className="mt-4 space-y-3 text-sm">
+          <dl className="mt-3 space-y-2 text-sm">
             <div>
               <dt className="text-xs font-medium uppercase tracking-[0.1em] text-[#94a3b8]">
                 Email
               </dt>
-              <dd className="mt-0.5 break-all text-[#0f172a]">
+              <dd className="mt-0.5">
                 <a
                   href={`mailto:${inquiry.email}`}
-                  className="hover:text-[#0057FF]"
+                  className="inline-flex min-h-11 items-center break-all text-[#0f172a] hover:text-[#0057FF]"
                 >
                   {inquiry.email}
                 </a>
@@ -135,16 +163,24 @@ export default async function InquiryDetailPage({
               <dt className="text-xs font-medium uppercase tracking-[0.1em] text-[#94a3b8]">
                 Phone
               </dt>
-              <dd className="mt-0.5 text-[#0f172a]">
+              <dd className="mt-0.5">
                 {inquiry.phone ? (
-                  <a
-                    href={`tel:${inquiry.phone}`}
-                    className="hover:text-[#0057FF]"
-                  >
-                    {inquiry.phone}
-                  </a>
+                  normalizedPhone ? (
+                    <a
+                      href={`tel:+${normalizedPhone}`}
+                      className="inline-flex min-h-11 items-center text-[#0f172a] hover:text-[#0057FF]"
+                    >
+                      {inquiry.phone}
+                    </a>
+                  ) : (
+                    <span className="inline-flex min-h-11 items-center break-all text-[#475569]">
+                      {inquiry.phone}
+                    </span>
+                  )
                 ) : (
-                  <span className="text-[#94a3b8]">Not provided</span>
+                  <span className="inline-flex min-h-11 items-center text-[#94a3b8]">
+                    Not provided
+                  </span>
                 )}
               </dd>
             </div>
@@ -161,7 +197,7 @@ export default async function InquiryDetailPage({
           >
             Project
           </h2>
-          <dl className="mt-4 space-y-3 text-sm">
+          <dl className="mt-3 space-y-2 text-sm">
             <div>
               <dt className="text-xs font-medium uppercase tracking-[0.1em] text-[#94a3b8]">
                 Type
@@ -180,6 +216,12 @@ export default async function InquiryDetailPage({
         </section>
       </div>
 
+      <ContactActions
+        key={inquiry.id}
+        phone={inquiry.phone}
+        customerName={inquiry.full_name}
+      />
+
       <section
         aria-labelledby="message-heading"
         className="rounded-lg border border-[#e7e5e4] bg-white p-5 sm:p-6"
@@ -195,7 +237,17 @@ export default async function InquiryDetailPage({
         </p>
       </section>
 
-      <p className="text-xs text-[#94a3b8]">Inquiry ID: {inquiry.id}</p>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94a3b8]">
+        <p>
+          Inquiry ID: <span className="break-all">{inquiry.id}</span>
+        </p>
+        <p>
+          Updated{" "}
+          <time dateTime={inquiry.updated_at}>
+            {formatInquiryDate(inquiry.updated_at)}
+          </time>
+        </p>
+      </div>
     </div>
   );
 }

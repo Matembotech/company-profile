@@ -105,17 +105,33 @@ also revokes their table privileges as defense in depth.
 
 `app/api/contact/route.ts`:
 
-1. Calls `getContactServiceEnv()` from `lib/env.ts` at request time.
-2. Returns HTTP 503 if required variables are missing.
+1. Calls `getContactEnvResult()` from `lib/env.ts` at request time.
+2. Returns HTTP 503 if the Supabase URL or service role key is missing or invalid.
 3. Creates a Supabase client with `NEXT_PUBLIC_SUPABASE_URL` and
    `SUPABASE_SERVICE_ROLE_KEY`.
 4. Inserts into `public.contact_submissions` using the service role.
-5. Returns a success response only after the insert succeeds.
+5. Schedules a best-effort Web Push notification for subscribed admins.
+6. Returns `{ "success": true }` after the insert succeeds, regardless of push
+   delivery.
 
 The service role bypasses RLS, which is why it must only be used on the
 server. The browser never receives this key.
 
-## 6. Why the service role key must stay private
+The API does not send email. Admins handle customer communication manually
+through WhatsApp or SMS links in the admin inbox.
+
+## 6. Optional admin Web Push tables
+
+If enabling push notifications, apply
+`supabase/migrations/20261206000000_create_admin_push_tables.sql` after the
+contact submissions migration above. It creates private subscription and
+deduplication tables with RLS enabled, no public policies, and no
+`anon`/`authenticated` table privileges. The server accesses these tables
+with the service role only after verifying the administrator session and
+allowlist. See [`ADMIN_SETUP.md`](./ADMIN_SETUP.md) for VAPID configuration
+and notification controls.
+
+## 7. Why the service role key must stay private
 
 `SUPABASE_SERVICE_ROLE_KEY` bypasses Row Level Security and can read or
 modify every row in the database.
@@ -129,16 +145,13 @@ modify every row in the database.
 
 `NEXT_PUBLIC_SUPABASE_URL` is public by design; it is only the project URL.
 
-## 7. Environment variables
+## 8. Environment variables
 
 See `.env.example` for placeholders:
 
 ```text
 NEXT_PUBLIC_SUPABASE_URL
 SUPABASE_SERVICE_ROLE_KEY
-RESEND_API_KEY
-RESEND_FROM_EMAIL
-RESEND_TO_EMAIL
 ```
 
 No real credentials belong in this document or in version control.

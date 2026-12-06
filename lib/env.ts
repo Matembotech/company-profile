@@ -2,23 +2,17 @@
  * Server-side environment access for the contact API and the admin dashboard.
  *
  * Do not import this module from a client component. The values returned here
- * include the Supabase service role key and the Resend API key.
+ * include the Supabase service role key.
  */
 
 export type ContactServiceEnv = {
   supabaseUrl: string;
   supabaseServiceKey: string;
-  resendApiKey: string;
-  resendFrom: string;
-  resendTo: string;
 };
 
 const CONTACT_ENV_KEYS = {
   supabaseUrl: "NEXT_PUBLIC_SUPABASE_URL",
   supabaseServiceKey: "SUPABASE_SERVICE_ROLE_KEY",
-  resendApiKey: "RESEND_API_KEY",
-  resendFrom: "RESEND_FROM_EMAIL",
-  resendTo: "RESEND_TO_EMAIL",
 } as const;
 
 /**
@@ -83,9 +77,6 @@ export function getContactEnvResult(): ContactEnvResult {
 
   const supabaseUrl = readEnv(CONTACT_ENV_KEYS.supabaseUrl);
   const supabaseServiceKey = readEnv(CONTACT_ENV_KEYS.supabaseServiceKey);
-  const resendApiKey = readEnv(CONTACT_ENV_KEYS.resendApiKey);
-  const resendFrom = readEnv(CONTACT_ENV_KEYS.resendFrom);
-  const resendTo = readEnv(CONTACT_ENV_KEYS.resendTo);
 
   const problems: ContactEnvProblem[] = [];
 
@@ -102,26 +93,7 @@ export function getContactEnvResult(): ContactEnvResult {
     problems.push(missingProblem(CONTACT_ENV_KEYS.supabaseServiceKey));
   }
 
-  if (!resendApiKey) {
-    problems.push(missingProblem(CONTACT_ENV_KEYS.resendApiKey));
-  }
-
-  if (!resendFrom) {
-    problems.push(missingProblem(CONTACT_ENV_KEYS.resendFrom));
-  }
-
-  if (!resendTo) {
-    problems.push(missingProblem(CONTACT_ENV_KEYS.resendTo));
-  }
-
-  if (
-    problems.length > 0 ||
-    !supabaseUrl ||
-    !supabaseServiceKey ||
-    !resendApiKey ||
-    !resendFrom ||
-    !resendTo
-  ) {
+  if (problems.length > 0 || !supabaseUrl || !supabaseServiceKey) {
     return { ok: false, problems };
   }
 
@@ -130,9 +102,6 @@ export function getContactEnvResult(): ContactEnvResult {
     env: {
       supabaseUrl,
       supabaseServiceKey,
-      resendApiKey,
-      resendFrom,
-      resendTo,
     },
   };
 }
@@ -267,4 +236,48 @@ export function getAdminServiceEnv(): AdminServiceEnv | null {
   }
 
   return { ...auth, supabaseServiceKey };
+}
+
+export type WebPushEnv = {
+  publicKey: string;
+  privateKey: string;
+  subject: string;
+};
+
+const WEB_PUSH_ENV_KEYS = {
+  publicKey: "VAPID_PUBLIC_KEY",
+  privateKey: "VAPID_PRIVATE_KEY",
+  subject: "VAPID_SUBJECT",
+} as const;
+
+export function getWebPushEnv(): WebPushEnv | null {
+  if (typeof window !== "undefined") {
+    throw new Error("Web Push environment can only be read on the server");
+  }
+
+  const publicKey = readEnv(WEB_PUSH_ENV_KEYS.publicKey);
+  const privateKey = readEnv(WEB_PUSH_ENV_KEYS.privateKey);
+  const subject = readEnv(WEB_PUSH_ENV_KEYS.subject);
+
+  if (
+    !publicKey ||
+    !privateKey ||
+    !subject ||
+    !/^[A-Za-z0-9_-]{87}$/.test(publicKey) ||
+    !/^[A-Za-z0-9_-]{43}$/.test(privateKey)
+  ) {
+    return null;
+  }
+
+  const validSubject = subject.startsWith("mailto:")
+    ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(subject.slice("mailto:".length))
+    : (() => {
+        try {
+          return new URL(subject).protocol === "https:";
+        } catch {
+          return false;
+        }
+      })();
+
+  return validSubject ? { publicKey, privateKey, subject } : null;
 }

@@ -12,7 +12,6 @@
 | Backend    | Express.js 5, Node.js, MongoDB (Mongoose)                                 |
 | Auth       | JWT + Passport (Local & Google OAuth), Supabase Auth                      |
 | AI         | Z-AI (OpenAI-compatible), OpenAI API                                      |
-| Email      | Resend                                                                    |
 | Booking    | Cal.com embed                                                            |
 | Animation  | GSAP (ScrollTrigger), Framer Motion                                       |
 | UI         | Reshaped, Lucide React, Font Awesome                                      |
@@ -28,7 +27,7 @@ matembo-company/
 │   ├── app/
 │   │   ├── (auth)/           # Sign in / Sign up pages
 │   │   ├── about/            # About page
-│   │   ├── api/contact/      # Contact form API route (Resend)
+│   │   ├── api/contact/      # Contact form API route (Supabase persistence)
 │   │   ├── contact/          # Contact page
 │   │   ├── context/          # AuthContext (Supabase)
 │   │   ├── portfolio/        # Portfolio sub-pages
@@ -82,7 +81,7 @@ matembo-company/
 - **Landing Page** — Hero, Achievements, About, Services, Projects, FAQ, CTA, Tech Stack
 - **Portfolio** — Categorized sub-pages (Website Design, App Design, Graphics Design) with lightbox galleries
 - **Authentication** — Sign in / Sign up with email or Google OAuth via Supabase
-- **Contact Form** — Multi-step form with Resend email delivery
+- **Contact Form** — Four-step inquiry form saved to Supabase; admins contact customers manually through WhatsApp or SMS in the admin inbox
 - **Booking** — Cal.com modal integration for scheduling calls
 - **Responsive** — Mobile sidebar navigation, fully adaptive layout
 - **Animations** — GSAP ScrollTrigger reveal animations, Framer Motion transitions
@@ -128,9 +127,6 @@ npm install
 NEXT_PUBLIC_SUPABASE_URL=<your-supabase-url>
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<your-supabase-anon-key>
 SUPABASE_SERVICE_ROLE_KEY=<your-supabase-service-role-key>
-RESEND_API_KEY=<your-resend-api-key>
-RESEND_FROM_EMAIL=<sender-email>
-RESEND_TO_EMAIL=<recipient-email>
 ```
 
 **Backend** (`backend-expressjs/.env`):
@@ -242,7 +238,6 @@ node server.js
 | gsap / @gsap/react   | Scroll & entrance animations     |
 | framer-motion        | Declarative animations           |
 | @supabase/supabase-js| Auth & database client           |
-| resend               | Transactional email              |
 | @calcom/embed-react  | Booking widget                   |
 | lucide-react         | Icon library                     |
 | reshaped             | UI component primitives          |

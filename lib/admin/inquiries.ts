@@ -6,6 +6,28 @@ export const PROJECT_TYPE_OPTIONS = [
   { value: "graphics", label: "Graphics" },
 ] as const;
 
+export const INQUIRY_STATUS_OPTIONS = [
+  { value: "new", label: "New" },
+  { value: "contacted", label: "Contacted" },
+  { value: "in_progress", label: "In progress" },
+  { value: "completed", label: "Completed" },
+  { value: "rejected", label: "Rejected" },
+] as const;
+
+export type InquiryStatus = (typeof INQUIRY_STATUS_OPTIONS)[number]["value"];
+
+export function isInquiryStatus(value: string): value is InquiryStatus {
+  return INQUIRY_STATUS_OPTIONS.some((option) => option.value === value);
+}
+
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Guard every database lookup that accepts an id from the URL or a form. */
+export function isUuid(value: string): boolean {
+  return UUID_PATTERN.test(value);
+}
+
 export function isProjectType(value: string): boolean {
   return PROJECT_TYPE_OPTIONS.some((option) => option.value === value);
 }
@@ -92,12 +114,14 @@ export function sanitizeSearchTerm(value: string): string {
 type InquiriesHrefOptions = {
   q?: string;
   type?: string;
+  status?: string;
   page?: number;
 };
 
 export function buildInquiriesHref({
   q,
   type,
+  status,
   page,
 }: InquiriesHrefOptions): string {
   const params = new URLSearchParams();
@@ -108,6 +132,10 @@ export function buildInquiriesHref({
 
   if (type) {
     params.set("type", type);
+  }
+
+  if (status) {
+    params.set("status", status);
   }
 
   if (page && page > 1) {

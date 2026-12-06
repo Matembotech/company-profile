@@ -21,10 +21,11 @@ export default function InquiriesLoading() {
       </div>
 
       <div className="rounded-lg border border-[#e7e5e4] bg-white p-5">
-        <div className="grid gap-4 sm:grid-cols-[1fr_200px_auto]">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_170px_170px_auto]">
+          <div className="h-10 animate-pulse rounded bg-[#f0efed] sm:col-span-2 lg:col-span-1" />
           <div className="h-10 animate-pulse rounded bg-[#f0efed]" />
           <div className="h-10 animate-pulse rounded bg-[#f0efed]" />
-          <div className="h-10 w-24 animate-pulse rounded bg-[#f0efed]" />
+          <div className="h-10 w-24 animate-pulse rounded bg-[#f0efed] sm:col-span-2 lg:col-span-1" />
         </div>
       </div>
 

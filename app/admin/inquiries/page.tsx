@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import {
   PROJECT_TYPE_OPTIONS,
+  INQUIRY_STATUS_OPTIONS,
   buildInquiriesHref,
   formatInquiryDate,
   getMessagePreview,
@@ -9,6 +10,7 @@ import {
   getStatusClasses,
   getStatusLabel,
   INQUIRY_PAGE_SIZE,
+  isInquiryStatus,
   isProjectType,
   sanitizeSearchTerm,
 } from "@/lib/admin/inquiries";
@@ -62,6 +64,8 @@ export default async function InquiriesPage({
   const query = sanitizeSearchTerm(rawQuery);
   const rawType = firstValue(params.type) ?? "";
   const projectType = isProjectType(rawType) ? rawType : "";
+  const rawStatus = firstValue(params.status) ?? "";
+  const status = isInquiryStatus(rawStatus) ? rawStatus : "";
   const page = getPageNumber(firstValue(params.page));
   const from = (page - 1) * INQUIRY_PAGE_SIZE;
   const to = from + INQUIRY_PAGE_SIZE - 1;
@@ -104,12 +108,16 @@ export default async function InquiriesPage({
 
   if (query) {
     listQuery = listQuery.or(
-      `full_name.ilike.%${query}%,email.ilike.%${query}%`,
+      `full_name.ilike.%${query}%,email.ilike.%${query}%,phone.ilike.%${query}%`,
     );
   }
 
   if (projectType) {
     listQuery = listQuery.eq("project_type", projectType);
+  }
+
+  if (status) {
+    listQuery = listQuery.eq("status", status);
   }
 
   const {
@@ -138,7 +146,7 @@ export default async function InquiriesPage({
     1,
     Math.ceil(filteredCount / INQUIRY_PAGE_SIZE),
   );
-  const hasFilters = Boolean(query || projectType);
+  const hasFilters = Boolean(query || projectType || status);
   const firstShown = filteredCount === 0 ? 0 : from + 1;
   const lastShown = Math.min(from + rows.length, filteredCount);
 
@@ -185,8 +193,8 @@ export default async function InquiriesPage({
         action="/admin/inquiries"
         className="rounded-lg border border-[#e7e5e4] bg-white p-4 sm:p-5"
       >
-        <div className="grid gap-4 sm:grid-cols-[1fr_200px_auto] sm:items-end">
-          <div>
+        <div className="grid gap-4 sm:grid-cols-2 sm:items-end lg:grid-cols-[minmax(0,1fr)_170px_170px_auto]">
+          <div className="sm:col-span-2 lg:col-span-1">
             <label
               htmlFor="inquiry-search"
               className="mb-1.5 block text-sm font-medium text-[#0f172a]"
@@ -198,8 +206,8 @@ export default async function InquiriesPage({
               name="q"
               type="search"
               defaultValue={rawQuery}
-              placeholder="Customer name or email"
-              className="w-full rounded-md border border-[#d6d3d1] bg-white px-3.5 py-2.5 text-sm text-[#0f172a] outline-none placeholder:text-[#94a3b8] focus:border-[#0057FF] focus:ring-2 focus:ring-[#0057FF]/20"
+              placeholder="Customer name, phone or email"
+              className="w-full rounded-md border border-[#d6d3d1] bg-white px-3.5 py-2.5 text-base text-[#0f172a] outline-none placeholder:text-[#94a3b8] focus:border-[#0057FF] focus:ring-2 focus:ring-[#0057FF]/20 sm:text-sm"
             />
           </div>
 
@@ -214,7 +222,7 @@ export default async function InquiriesPage({
               id="inquiry-type"
               name="type"
               defaultValue={projectType}
-              className="w-full rounded-md border border-[#d6d3d1] bg-white px-3.5 py-2.5 text-sm text-[#0f172a] outline-none focus:border-[#0057FF] focus:ring-2 focus:ring-[#0057FF]/20"
+              className="min-h-11 w-full rounded-md border border-[#d6d3d1] bg-white px-3.5 py-2.5 text-base text-[#0f172a] outline-none focus:border-[#0057FF] focus:ring-2 focus:ring-[#0057FF]/20 sm:text-sm"
             >
               <option value="">All types</option>
               {PROJECT_TYPE_OPTIONS.map((option) => (
@@ -225,17 +233,39 @@ export default async function InquiriesPage({
             </select>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div>
+            <label
+              htmlFor="inquiry-status"
+              className="mb-1.5 block text-sm font-medium text-[#0f172a]"
+            >
+              Status
+            </label>
+            <select
+              id="inquiry-status"
+              name="status"
+              defaultValue={status}
+              className="min-h-11 w-full rounded-md border border-[#d6d3d1] bg-white px-3.5 py-2.5 text-base text-[#0f172a] outline-none focus:border-[#0057FF] focus:ring-2 focus:ring-[#0057FF]/20 sm:text-sm"
+            >
+              <option value="">All statuses</option>
+              {INQUIRY_STATUS_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex items-center gap-2 sm:col-span-2 lg:col-span-1">
             <button
               type="submit"
-              className="rounded-md bg-[#0057FF] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0047d1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0057FF]"
+              className="min-h-11 rounded-md bg-[#0057FF] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0047d1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0057FF]"
             >
               Apply
             </button>
             {hasFilters ? (
               <Link
                 href="/admin/inquiries"
-                className="rounded-md px-3 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0057FF]"
+                className="inline-flex min-h-11 items-center rounded-md px-3 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0057FF]"
               >
                 Clear
               </Link>
@@ -266,7 +296,7 @@ export default async function InquiriesPage({
             </h3>
             <p className="mx-auto mt-2 max-w-md text-sm text-[#64748b]">
               {hasFilters
-                ? "Try a different customer name or email, or remove the project type filter."
+                ? "Try a different customer name, phone number or email, or remove a project type or status filter."
                 : "New contact form submissions will appear here as soon as they arrive."}
             </p>
             {hasFilters ? (
@@ -284,6 +314,7 @@ export default async function InquiriesPage({
               const detailsHref = buildInquiriesHref({
                 q: query || undefined,
                 type: projectType || undefined,
+                status: status || undefined,
                 page,
               });
 
@@ -293,13 +324,25 @@ export default async function InquiriesPage({
                     href={`/admin/inquiries/${row.id}?from=${encodeURIComponent(
                       detailsHref,
                     )}`}
-                    className="block rounded-lg border border-[#e7e5e4] bg-white p-5 transition-colors hover:border-[#0057FF]/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0057FF]"
+                    className={`block rounded-lg border border-[#e7e5e4] bg-white p-5 transition-colors hover:border-[#0057FF]/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0057FF] ${
+                      row.status === "new"
+                        ? "border-l-4 border-l-[#0057FF]"
+                        : ""
+                    }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <h3 className="truncate text-base font-semibold text-[#0f172a]">
-                          {row.full_name}
-                        </h3>
+                        <div className="flex min-w-0 items-center gap-2">
+                          {row.status === "new" ? (
+                            <span
+                              aria-hidden="true"
+                              className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#0057FF]"
+                            />
+                          ) : null}
+                          <h3 className="truncate text-base font-semibold text-[#0f172a]">
+                            {row.full_name}
+                          </h3>
+                        </div>
                         <p className="mt-0.5 truncate text-sm text-[#64748b]">
                           {row.email}
                           {row.phone ? ` · ${row.phone}` : ""}
@@ -369,6 +412,7 @@ export default async function InquiriesPage({
                   href={buildInquiriesHref({
                     q: query || undefined,
                     type: projectType || undefined,
+                    status: status || undefined,
                     page: page - 1,
                   })}
                   className="rounded-md border border-[#d6d3d1] bg-white px-3.5 py-2 text-sm font-medium text-[#0f172a] hover:border-[#0057FF] hover:text-[#0057FF]"
@@ -386,6 +430,7 @@ export default async function InquiriesPage({
                   href={buildInquiriesHref({
                     q: query || undefined,
                     type: projectType || undefined,
+                    status: status || undefined,
                     page: page + 1,
                   })}
                   className="rounded-md border border-[#d6d3d1] bg-white px-3.5 py-2 text-sm font-medium text-[#0f172a] hover:border-[#0057FF] hover:text-[#0057FF]"

@@ -1,9 +1,28 @@
 # MatemboTech Contact System Audit
 
 **Project:** MatemboTech Company Website  
-**Audit scope:** Contact page, contact API, Supabase persistence, Resend email, authentication/admin readiness, security, reliability, and zero-cost production architecture.  
+**Audit scope:** Historical review of the contact page, contact API, Supabase persistence, former Resend email delivery, authentication/admin readiness, security, reliability, and zero-cost production architecture.
 **Audit date:** 5 December 2026  
-**Status:** Audit only — no application code was changed.
+**Status:** Historical audit. The current contact workflow is described below.
+
+## Current contact workflow
+
+The contact form remains a four-step form and submits the same request payload
+to `POST /api/contact`. The API saves valid inquiries to
+`public.contact_submissions` and returns `{ "success": true }` only after a
+successful insert. After saving, it makes a best-effort attempt to send a
+privacy-limited Web Push notification to subscribed administrators. Push
+failures do not change the customer response. It no longer sends email or
+requires any email-provider configuration.
+
+Admins communicate with customers manually from the inquiry detail page using
+the WhatsApp click-to-chat and SMS links. These links open the administrator's
+messaging app; the administrator reviews and sends every message. WhatsApp
+registration is not checked. The customer's email field and database column
+remain in place.
+
+The remaining sections below document the system as it existed during the
+5 December 2026 audit and are retained as historical findings.
 
 ---
 
