@@ -1,12 +1,20 @@
 import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
 import { NextRequest, NextResponse } from "next/server";
-import { getContactServiceEnv } from "@/lib/env";
+import { getContactEnvResult } from "@/lib/env";
 
 const NOT_CONFIGURED_BODY = {
   success: false,
   error: "Contact service is not configured",
 } as const;
+
+function getSafeErrorMessage(error: unknown): string {
+  if (error instanceof Error && error.message) {
+    return error.message;
+  }
+
+  return "Unknown error";
+}
 
 function buildEmailHtml(data: {
   name: string;
@@ -70,11 +78,22 @@ function buildEmailHtml(data: {
 export async function POST(request: NextRequest) {
   // Validate configuration before reading or parsing the request body so a
   // misconfigured deployment returns a controlled response instead of a crash.
-  const env = getContactServiceEnv();
+  const envResult = getContactEnvResult();
 
-  if (!env) {
+  if (!envResult.ok) {
+    // One grouped diagnostic per request. Only variable names and reasons are
+    // logged; actual values are never included.
+    console.error(
+      "[Contact API] Configuration error:\n" +
+        envResult.problems
+          .map((problem) => `- ${problem.message}`)
+          .join("\n"),
+    );
+
     return NextResponse.json(NOT_CONFIGURED_BODY, { status: 503 });
   }
+
+  const env = envResult.env;
 
   try {
     const body = await request.json();
@@ -100,18 +119,34 @@ export async function POST(request: NextRequest) {
     // 1. Save to Supabase
     const supabase = createClient(env.supabaseUrl, env.supabaseServiceKey);
 
-    const { error: dbError } = await supabase.from("messages").insert({
-      name,
-      email,
-      phone: phone || null,
-      project_type,
-      budget,
-      message,
-      status: "new",
-    });
+    const { error: dbError } = await supabase
+      .from("contact_submissions")
+      .insert({
+        full_name: name,
+        email,
+        phone: phone || null,
+        project_type,
+        budget,
+        message,
+        status: "new",
+      });
 
     if (dbError) {
-      console.error("Supabase insert error:", dbError);
+      const dbDiagnostic: Record<string, unknown> = {
+        message: dbError.message,
+      };
+
+      if (dbError.code) {
+        dbDiagnostic.code = dbError.code;
+      }
+
+      const status = (dbError as { status?: unknown }).status;
+      if (typeof status === "number") {
+        dbDiagnostic.status = status;
+      }
+
+      console.error("[Contact API] Supabase insert error:", dbDiagnostic);
+
       return NextResponse.json(
         { success: false, error: "Failed to save submission" },
         { status: 500 },
@@ -122,21 +157,43 @@ export async function POST(request: NextRequest) {
     try {
       const resend = new Resend(env.resendApiKey);
 
-      await resend.emails.send({
+      const { error: emailError } = await resend.emails.send({
         from: `Matembo Tech <${env.resendFrom}>`,
         to: [env.resendTo],
         replyTo: email,
         subject: `New Contact: ${project_type} from ${name}`,
         html: buildEmailHtml({ name, email, phone, project_type, budget, message }),
       });
-    } catch (emailError) {
-      // Log but don't fail — data is already saved
-      console.error("Resend email error:", emailError);
+
+      if (emailError) {
+        const emailDiagnostic: Record<string, unknown> = {
+          message: emailError.message,
+        };
+
+        if (emailError.name) {
+          emailDiagnostic.code = emailError.name;
+        }
+
+        if (emailError.statusCode !== null) {
+          emailDiagnostic.status = emailError.statusCode;
+        }
+
+        console.error("[Contact API] Resend email error:", emailDiagnostic);
+      }
+    } catch (error) {
+      // Log but don't fail — data is already saved.
+      console.error(
+        "[Contact API] Resend email exception:",
+        getSafeErrorMessage(error),
+      );
     }
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error("Contact API error:", error);
+    console.error(
+      "[Contact API] Unexpected error:",
+      getSafeErrorMessage(error),
+    );
     return NextResponse.json(
       { success: false, error: "Internal server error" },
       { status: 500 },

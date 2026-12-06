@@ -12,8 +12,8 @@ const stats = [
 
 const ReadyToStart = () => {
   return (
-    <section className="ready-to-start-section px-4 sm:px-6 py-12 sm:py-16 lg:py-20 max-w-7xl mx-auto">
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-surface border border-border p-6 sm:p-10 md:p-16 text-center shadow-soft">
+    <section className="ready-to-start-section mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-surface p-5 text-center shadow-soft sm:rounded-3xl sm:p-10 md:p-16">
         {/* Grid Overlay */}
         <div
           className="absolute inset-0 opacity-[0.05] pointer-events-none"
@@ -29,8 +29,8 @@ const ReadyToStart = () => {
 
         <div className="relative z-10 flex flex-col items-center">
           {/* Badge */}
-          <div className="flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full border border-accent/25 bg-accent-soft text-xs sm:text-sm font-semibold text-accent-strong mb-6 sm:mb-8 ready-reveal-item">
-            <Sparkles className="w-4 h-4 text-accent" />
+          <div className="ready-reveal-item mb-6 flex max-w-full items-center gap-2 rounded-full border border-accent/25 bg-accent-soft px-3 py-2 text-[0.7rem] font-semibold text-accent-strong sm:mb-8 sm:px-4 sm:text-sm">
+            <Sparkles className="h-4 w-4 shrink-0 text-accent" />
             <span>Ready to transform your business?</span>
           </div>
 
@@ -50,19 +50,19 @@ const ReadyToStart = () => {
           </p>
 
           {/* Buttons */}
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-12 sm:mb-20 mt-3 sm:mt-5 ready-reveal-item w-full sm:w-auto">
+          <div className="ready-reveal-item mb-12 mt-3 flex w-full flex-col gap-3 sm:mb-20 sm:mt-5 sm:w-auto sm:flex-row sm:gap-4">
             <Link
               href="/contact"
-              className="flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-accent text-white font-bold rounded-full hover:bg-accent-strong transition-all duration-300 hover:scale-105 active:scale-95 group shadow-soft text-sm sm:text-base w-full sm:w-auto"
+              className="group flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-bold text-white shadow-soft transition-all duration-300 hover:scale-105 hover:bg-accent-strong active:scale-95 sm:w-auto sm:px-8 sm:py-4 sm:text-base"
             >
               Start a project
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
-            <BookCallButton className="px-6 sm:px-8 py-3 sm:py-4 bg-surface border border-border-strong text-foreground font-bold rounded-full hover:border-accent hover:text-accent transition-all duration-300 hover:scale-105 active:scale-95 shadow-soft text-sm sm:text-base w-full sm:w-auto" />
+            <BookCallButton className="min-h-11 w-full rounded-full border border-border-strong bg-surface px-6 py-3 text-sm font-bold text-foreground shadow-soft transition-all duration-300 hover:scale-105 hover:border-accent hover:text-accent active:scale-95 sm:w-auto sm:px-8 sm:py-4 sm:text-base" />
           </div>
 
           {/* Stats Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12 border-t border-border pt-8 sm:pt-12 w-full max-w-4xl ready-reveal-item">
+          <div className="ready-reveal-item grid w-full max-w-4xl grid-cols-1 gap-8 border-t border-border pt-8 sm:grid-cols-3 sm:gap-12 sm:pt-12">
             {stats.map((stat, index) => (
               <div
                 key={stat.label}
@@ -74,7 +74,7 @@ const ReadyToStart = () => {
               >
                 <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-2">
                   <span className="counter" data-target={stat.value}>
-                    0
+                    {stat.value}
                   </span>
                   {stat.suffix}
                 </p>

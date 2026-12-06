@@ -154,7 +154,7 @@ function AccordionItem({
     <div className="border-b border-border last:border-b-0">
       <button
         onClick={onToggle}
-        className="w-full flex items-center justify-between py-4 text-left cursor-pointer group"
+        className="group flex min-h-11 w-full items-center justify-between py-4 text-left"
         aria-expanded={isOpen}
       >
         <span
@@ -214,8 +214,8 @@ export default function ServicesPage() {
       {/* ═══════════════════════════════════════════
           HERO
           ═══════════════════════════════════════════ */}
-      <section className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 px-4 sm:px-6 md:px-10">
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="relative px-4 pb-12 pt-16 sm:px-6 sm:pb-16 sm:pt-24 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
           <motion.h6
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -256,13 +256,13 @@ export default function ServicesPage() {
         return (
           <section
             key={blockIdx}
-            className={`relative py-16 sm:py-24 px-4 sm:px-6 md:px-10 ${
+            className={`relative px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20 ${
               blockIdx % 2 === 1
-                ? "bg-surface-muted border-y border-border"
+                ? "border-y border-border bg-surface-muted"
                 : ""
             }`}
           >
-            <div className="max-w-7xl mx-auto">
+            <div className="mx-auto w-full max-w-7xl">
               <div
                 className={`flex flex-col ${
                   isReversed ? "lg:flex-row-reverse" : "lg:flex-row"
@@ -321,9 +321,9 @@ export default function ServicesPage() {
       {/* ═══════════════════════════════════════════
           CTA BANNER
           ═══════════════════════════════════════════ */}
-      <section className="relative py-16 sm:py-20 px-4 sm:px-6 md:px-10">
-        <div className="max-w-5xl mx-auto">
-          <div className="relative rounded-2xl overflow-hidden p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 bg-surface border border-border shadow-soft">
+      <section className="relative px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-5xl">
+          <div className="relative flex flex-col items-center justify-between gap-8 overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-soft sm:p-10 lg:flex-row lg:p-12">
             {/* Accent edge */}
             <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-accent to-transparent" />
 
@@ -335,8 +335,12 @@ export default function ServicesPage() {
               </h2>
             </div>
 
-            <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
-              <BookCallButton className="mr-2 cursor-pointer shrink-0 bg-accent hover:bg-accent-strong text-white font-bold py-3.5 px-8 rounded-full flex items-center gap-2.5 transition-colors duration-300 shadow-soft" />
+            <motion.div
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              className="w-full sm:w-auto"
+            >
+              <BookCallButton className="flex min-h-11 w-full shrink-0 items-center justify-center gap-2.5 rounded-full bg-accent px-8 py-3.5 font-bold text-white shadow-soft transition-colors duration-300 hover:bg-accent-strong sm:w-auto" />
             </motion.div>
           </div>
         </div>
@@ -345,8 +349,8 @@ export default function ServicesPage() {
       {/* ═══════════════════════════════════════════
           FEATURED WORK
           ═══════════════════════════════════════════ */}
-      <section className="relative py-16 sm:py-24 px-4 sm:px-6 md:px-10 bg-surface-muted border-y border-border">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative border-y border-border bg-surface-muted px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="mx-auto w-full max-w-7xl">
           <div className="text-center mb-14">
             <motion.h6
               initial={{ opacity: 0, y: 20 }}
@@ -367,7 +371,7 @@ export default function ServicesPage() {
             </motion.h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featuredWork.map((work, i) => (
               <motion.div
                 key={i}
@@ -406,7 +410,7 @@ export default function ServicesPage() {
                     href={work.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-accent transition-colors w-fit"
+                    className="mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 text-xs font-semibold text-muted transition-colors hover:text-accent"
                   >
                     Visit Website
                     <ExternalLink size={12} />

@@ -56,10 +56,10 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="flex flex-col lg:flex-row gap-8 lg:gap-12 px-4 sm:px-6 py-12 sm:py-16 max-w-7xl mx-auto"
+      className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:flex-row lg:gap-12 lg:px-8 lg:py-20"
     >
       {/* Left Side: Image */}
-      <div className="relative lg:w-1/2 w-full min-h-[280px] sm:min-h-[350px] lg:min-h-[400px] rounded-2xl overflow-hidden border border-border shadow-soft">
+      <div className="relative min-h-[260px] w-full overflow-hidden rounded-2xl border border-border shadow-soft sm:min-h-[340px] lg:w-1/2 lg:min-h-[420px]">
         <Image
           src="/faqimages.jpg"
           alt="FAQ illustration"
@@ -78,7 +78,7 @@ export default function FAQ() {
       </div>
 
       {/* Right Side: Accordion */}
-      <div className="lg:w-1/2 w-full flex flex-col gap-4">
+      <div className="flex w-full flex-col gap-4 lg:w-1/2">
         <p className="text-sm font-semibold uppercase tracking-widest text-accent">
           Common Questions
         </p>
@@ -94,7 +94,7 @@ export default function FAQ() {
             >
               <button
                 onClick={() => toggleAccordion(index)}
-                className="w-full flex items-center justify-between p-4 sm:p-5 text-left text-foreground font-semibold text-sm sm:text-base hover:bg-surface-muted transition-colors"
+                className="flex min-h-11 w-full items-center justify-between p-4 text-left text-sm font-semibold text-foreground transition-colors hover:bg-surface-muted sm:p-5 sm:text-base"
                 aria-expanded={openIndex === index}
               >
                 <span className="text-foreground pr-4">{faq.question}</span>

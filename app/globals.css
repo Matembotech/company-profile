@@ -85,7 +85,6 @@ body {
   color: var(--foreground);
   line-height: 1.6;
   letter-spacing: -0.011em;
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -164,7 +163,7 @@ h6 {
   line-height: 1.1;
   font-weight: 700;
   overflow-wrap: break-word;
-  word-break: break-word;
+  word-break: normal;
 }
 
 p {
@@ -174,6 +173,30 @@ p {
 
 p:last-child {
   margin-bottom: 0;
+}
+
+/* ── Typewriter line: reserve space and never clip a word ── */
+.hero-typewriter {
+  min-height: 1.2em;
+  overflow-wrap: break-word;
+}
+
+.hero-typewriter .Typewriter,
+.hero-typewriter .Typewriter__wrapper,
+.hero-typewriter .Typewriter__cursor {
+  display: inline;
+}
+
+.hero-typewriter .Typewriter__wrapper {
+  white-space: normal;
+}
+
+/* On wide layouts the rotating phrase can wrap to two lines; reserve both so
+   the paragraph and buttons below never jump between words. */
+@media (min-width: 1024px) {
+  .hero-typewriter {
+    min-height: 2.2em;
+  }
 }
 
 /* ── Responsive section padding ── */

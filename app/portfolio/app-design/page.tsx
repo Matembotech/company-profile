@@ -13,8 +13,8 @@ export default function AppDesignsPage() {
       <hr className="w-full border-accent/30 border-t" />
 
       {/* Hero */}
-      <section className="relative pt-20 sm:pt-28 pb-12 sm:pb-16 px-4 sm:px-6 md:px-10">
-        <div className="max-w-7xl mx-auto text-center">
+      <section className="relative px-4 pb-12 pt-16 sm:px-6 sm:pb-16 sm:pt-24 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl text-center">
           <motion.h6
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -35,13 +35,13 @@ export default function AppDesignsPage() {
       </section>
 
       {/* Empty State */}
-      <section className="relative py-16 sm:py-24 px-4 sm:px-6 md:px-10">
-        <div className="max-w-lg mx-auto text-center">
+      <section className="relative px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-lg text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
-            className="rounded-2xl border border-border bg-surface shadow-soft p-10 sm:p-14"
+            className="overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-soft sm:p-10 lg:p-14"
           >
             <div className="w-16 h-16 rounded-full bg-accent-soft border border-accent/20 flex items-center justify-center mx-auto mb-6">
               <Smartphone size={28} className="text-accent" />
@@ -59,7 +59,7 @@ export default function AppDesignsPage() {
 
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-accent hover:bg-accent-strong text-white font-bold py-3 px-7 rounded-full transition-colors duration-300 shadow-soft cursor-pointer"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent px-7 py-3 font-bold text-white shadow-soft transition-colors duration-300 hover:bg-accent-strong sm:w-auto"
             >
               Start a Project
               <ArrowRight size={16} />

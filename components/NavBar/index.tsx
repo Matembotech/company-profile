@@ -44,6 +44,26 @@ export default function NavBar() {
       document.removeEventListener("mousedown", handlePortfolioClickOutside);
   }, []);
 
+  // Lock the page and support Escape while the mobile menu is open.
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileOpen]);
+
   const handleConfirmLogout = () => {
     setLogoutOpen(false);
     signout();
@@ -58,17 +78,20 @@ export default function NavBar() {
   return (
     <>
       {/* ── Main Navbar ── */}
-      <header className="sticky top-0 z-50 w-full bg-surface border-b border-border shadow-soft">
-        <div className="relative flex items-center justify-between px-5 h-16 max-w-7xl mx-auto">
+      <header className="sticky top-0 z-50 w-full border-b border-border bg-surface shadow-soft">
+        <div className="relative mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <span className="text-foreground font-bold text-base tracking-tight">
+          <Link
+            href="/"
+            className="group inline-flex min-h-11 shrink-0 items-center gap-2"
+          >
+            <span className="text-base font-bold tracking-tight text-foreground">
               Matembo<span className="text-accent">Tech</span>
             </span>
           </Link>
 
           {/* Nav links */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden items-center gap-1 lg:flex">
             <NavLink href="/">Home</NavLink>
             <NavLink href="/about">About</NavLink>
             <NavLink href="/services">Services</NavLink>
@@ -77,7 +100,7 @@ export default function NavBar() {
             <div className="relative" ref={portfolioRef}>
               <button
                 onClick={() => setPortfolioOpen(!portfolioOpen)}
-                className="relative px-3 py-2.5 text-sm font-semibold transition-colors duration-200 text-muted hover:text-foreground cursor-pointer flex items-center gap-1"
+                className="relative flex min-h-11 cursor-pointer items-center gap-1 rounded-lg px-3 py-2.5 text-sm font-semibold text-muted transition-colors duration-200 hover:bg-surface-muted hover:text-foreground"
                 aria-expanded={portfolioOpen}
                 aria-haspopup="true"
               >
@@ -119,16 +142,17 @@ export default function NavBar() {
           </div>
 
           {/* Right side */}
-          <div className="flex items-center gap-2">
-            <BookCallButton className="px-4 py-1.5 bg-accent hover:bg-accent-strong text-white font-bold block mx-auto md:mx-0 rounded-full transition-colors duration-300 cursor-pointer text-sm" />
+          <div className="flex shrink-0 items-center gap-2">
+            <BookCallButton className="hidden min-h-11 cursor-pointer rounded-full bg-accent px-3 py-2.5 text-xs font-bold text-white transition-colors duration-300 hover:bg-accent-strong min-[320px]:block sm:px-4 sm:text-sm" />
 
             {/* Hamburger */}
             <button
               onClick={() => setMobileOpen(true)}
-              className="md:hidden w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-muted text-muted hover:text-foreground transition-colors cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-muted hover:text-foreground lg:hidden"
               aria-label="Open menu"
+              aria-expanded={mobileOpen}
             >
-              <Menu size={18} />
+              <Menu size={20} />
             </button>
           </div>
         </div>
@@ -138,35 +162,38 @@ export default function NavBar() {
       {/* Overlay */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-[90] bg-foreground/40 md:hidden"
+          className="fixed inset-0 z-[90] bg-foreground/40 lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
       <nav
-        className={`md:hidden fixed top-0 left-0 h-full w-72 z-[100] flex flex-col bg-surface border-r border-border shadow-lift transform transition-transform duration-300 ease-in-out
+        aria-label="Mobile navigation"
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
+        className={`fixed left-0 top-0 z-[100] flex h-full w-[min(18rem,85vw)] flex-col border-r border-border bg-surface shadow-lift transition-transform duration-300 ease-in-out lg:hidden
           ${mobileOpen ? "translate-x-0" : "-translate-x-full"}
         `}
       >
         <div className="flex items-center justify-between p-5 border-b border-border">
           <Link
             href="/"
-            className="flex items-center gap-2"
+            className="flex min-h-11 items-center gap-2"
             onClick={() => setMobileOpen(false)}
           >
-            <div className="w-7 h-7 rounded-lg bg-accent-soft border border-accent/30 flex items-center justify-center">
-              <span className="text-accent text-xs font-bold">M</span>
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-accent/30 bg-accent-soft">
+              <span className="text-xs font-bold text-accent">M</span>
             </div>
-            <span className="text-foreground font-bold text-base tracking-tight">
+            <span className="text-base font-bold tracking-tight text-foreground">
               Matembo<span className="text-accent">Tech</span>
             </span>
           </Link>
           <button
             onClick={() => setMobileOpen(false)}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-muted text-muted hover:text-foreground transition-colors"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
             aria-label="Close menu"
           >
-            <X size={16} />
+            <X size={20} />
           </button>
         </div>
 
@@ -207,7 +234,7 @@ export default function NavBar() {
           <div>
             <button
               onClick={() => setMobilePortfolioOpen(!mobilePortfolioOpen)}
-              className="w-full flex items-center justify-between px-3 py-2.5 text-sm font-semibold transition-colors duration-200 text-muted hover:text-foreground rounded-lg hover:bg-surface-muted cursor-pointer"
+              className="flex min-h-11 w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold text-muted transition-colors duration-200 hover:bg-surface-muted hover:text-foreground"
               aria-expanded={mobilePortfolioOpen}
             >
               Projects
@@ -232,7 +259,7 @@ export default function NavBar() {
                   <button
                     key={link.href}
                     onClick={() => goToPortfolio(link.href)}
-                    className="flex items-center px-3 py-2.5 text-sm text-muted-strong hover:text-foreground hover:bg-surface-muted rounded-lg transition-colors cursor-pointer w-full text-left"
+                    className="flex min-h-11 w-full cursor-pointer items-center rounded-lg px-3 py-2.5 text-left text-sm text-muted-strong transition-colors hover:bg-surface-muted hover:text-foreground"
                   >
                     {link.label}
                   </button>
@@ -245,19 +272,26 @@ export default function NavBar() {
             Contact
           </NavLink>
 
+          <div className="mt-3 border-t border-border pt-3">
+            <BookCallButton
+              onClick={() => setMobileOpen(false)}
+              className="w-full cursor-pointer rounded-full bg-accent px-4 py-2.5 text-sm font-bold text-white transition-colors duration-300 hover:bg-accent-strong"
+            />
+          </div>
+
           {token && (
             <>
               <div className="h-px bg-border my-2" />
               <Link
                 href="/profile"
-                className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-muted-strong hover:text-foreground hover:bg-surface-muted rounded-lg transition-colors"
+                className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-muted-strong transition-colors hover:bg-surface-muted hover:text-foreground"
                 onClick={() => setMobileOpen(false)}
               >
                 <User size={15} className="text-accent" /> Profile
               </Link>
               <Link
                 href="/settings"
-                className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-muted-strong hover:text-foreground hover:bg-surface-muted rounded-lg transition-colors"
+                className="flex min-h-11 items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-muted-strong transition-colors hover:bg-surface-muted hover:text-foreground"
                 onClick={() => setMobileOpen(false)}
               >
                 <Settings size={15} className="text-accent" /> Settings
@@ -270,14 +304,14 @@ export default function NavBar() {
           <div className="p-4 border-t border-border flex flex-col gap-2">
             <Link
               href="/signin"
-              className="w-full py-2.5 text-center text-muted-strong border border-border rounded-lg text-sm font-semibold hover:bg-surface-muted transition-colors"
+              className="min-h-11 w-full rounded-lg border border-border py-2.5 text-center text-sm font-semibold text-muted-strong transition-colors hover:bg-surface-muted"
               onClick={() => setMobileOpen(false)}
             >
               Sign in
             </Link>
             <Link
               href="/signup"
-              className="w-full py-2.5 text-center bg-accent text-white rounded-lg text-sm font-semibold hover:bg-accent-strong transition-colors"
+              className="min-h-11 w-full rounded-lg bg-accent py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
               onClick={() => setMobileOpen(false)}
             >
               Get started
@@ -292,7 +326,7 @@ export default function NavBar() {
                 setMobileOpen(false);
                 setLogoutOpen(true);
               }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors font-semibold"
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50"
             >
               <LogOut size={15} /> Sign out
             </button>

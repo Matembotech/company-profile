@@ -160,7 +160,7 @@ export default function ContactPage() {
 
   /* ── Styles ── */
   const inputClass = (field: keyof FormData) =>
-    `w-full bg-surface border rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted/60 outline-none transition-colors duration-200 ${fieldError(field)
+    `w-full bg-surface border rounded-xl px-4 py-3 text-base text-foreground placeholder:text-muted/60 outline-none transition-colors duration-200 ${fieldError(field)
       ? "border-red-400 focus:border-red-500"
       : "border-border focus:border-accent focus:ring-2 focus:ring-accent/15"
     }`;
@@ -170,10 +170,10 @@ export default function ContactPage() {
       <NavBar />
       <hr className="w-full border-accent/30 border-t" />
 
-      <section className="relative pt-16 sm:pt-24 pb-20 sm:pb-28 px-4 sm:px-6 md:px-10">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative px-4 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-20 lg:px-8 lg:pb-20">
+        <div className="mx-auto w-full max-w-7xl">
           {/* ── Two-column layout ── */}
-          <div className="flex flex-col lg:flex-row gap-10 lg:gap-16">
+          <div className="flex flex-col gap-10 lg:flex-row lg:gap-16">
             {/* LEFT — Branding */}
             <div className="flex-1 lg:w-2/5 pt-0 lg:pt-4 gap-2 flex flex-col">
               <motion.h6
@@ -234,7 +234,7 @@ export default function ContactPage() {
                       <span className="text-sm font-semibold text-foreground">
                         {item.label}
                       </span>
-                      <span className="text-xs text-muted">
+                      <span className="break-all text-xs text-muted">
                         {item.detail}
                       </span>
                     </div>
@@ -281,7 +281,7 @@ export default function ContactPage() {
                 </div>
 
                 {/* Step content */}
-                <div className="px-6 sm:px-8 py-8 min-h-[360px]">
+                <div className="min-h-[320px] px-4 py-8 sm:min-h-[360px] sm:px-8">
                   <AnimatePresence mode="wait">
                     {step === 1 && (
                       <StepWrapper key="step1">
@@ -393,7 +393,7 @@ export default function ContactPage() {
                                   key={opt}
                                   type="button"
                                   onClick={() => updateField("budget", opt)}
-                                  className={`px-4 py-2.5 rounded-xl border text-sm font-semibold text-left transition-all duration-200 cursor-pointer ${form.budget === opt
+                                  className={`min-h-11 cursor-pointer rounded-xl border px-4 py-2.5 text-left text-sm font-semibold transition-all duration-200 ${form.budget === opt
                                       ? "border-accent bg-accent-soft text-foreground"
                                       : "border-border text-muted-strong hover:border-border-strong"
                                     }`}
@@ -469,7 +469,7 @@ export default function ContactPage() {
 
                           <Link
                             href="/"
-                            className="inline-flex items-center gap-2 bg-accent hover:bg-accent-strong text-white font-bold py-3 px-7 rounded-full transition-colors duration-300 shadow-soft cursor-pointer"
+                            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent px-7 py-3 font-bold text-white shadow-soft transition-colors duration-300 hover:bg-accent-strong sm:w-auto"
                           >
                             Back to Home
                             <ArrowRight size={16} />
@@ -548,12 +548,12 @@ function StepNav({
   loading?: boolean;
 }) {
   return (
-    <div className="flex items-center justify-between mt-8 pt-6 border-t border-border">
+    <div className="mt-8 flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
       {onBack ? (
         <button
           type="button"
           onClick={onBack}
-          className="flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-foreground transition-colors cursor-pointer"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 text-sm font-semibold text-muted transition-colors hover:text-foreground sm:w-auto"
         >
           <ArrowLeft size={15} />
           Back
@@ -565,7 +565,7 @@ function StepNav({
         type="button"
         onClick={onNext}
         disabled={loading}
-        className="flex items-center gap-2 bg-accent hover:bg-accent-strong disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-2.5 px-6 rounded-full transition-colors duration-300 shadow-soft cursor-pointer text-sm"
+        className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-bold text-white shadow-soft transition-colors duration-300 hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {loading ? (
           <>

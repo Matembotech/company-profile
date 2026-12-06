@@ -35,23 +35,23 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section className="projects-section bg-background py-12 sm:py-16 lg:py-20 px-4 sm:px-6 md:px-10 overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        <div className="projects-header flex flex-col items-center justify-center mb-16">
-          <h6 className="text-[0.85rem] font-semibold text-accent tracking-[0.2em] uppercase mb-4 opacity-0 projects-reveal">
+    <section className="projects-section overflow-hidden bg-background py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="projects-header mb-12 flex flex-col items-center justify-center sm:mb-16">
+          <h6 className="projects-reveal mb-4 text-[0.85rem] font-semibold uppercase tracking-[0.2em] text-accent">
             Our Work
           </h6>
-          <h2 className="text-[2.25rem] sm:text-[3.5rem] font-bold text-foreground tracking-tighter leading-tight text-center max-w-2xl opacity-0 projects-reveal">
+          <h2 className="projects-reveal max-w-2xl text-center text-[2.25rem] font-bold leading-tight tracking-tighter text-foreground sm:text-[3.5rem]">
             Feature Projects
           </h2>
-          <div className="w-[80px] h-1.5 bg-accent rounded-full mt-6 opacity-0 projects-reveal" />
+          <div className="projects-reveal mt-6 h-1.5 w-[80px] rounded-full bg-accent" />
         </div>
 
         <div className="projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, index) => (
             <div
               key={index}
-              className="project-card group bg-surface border border-border rounded-2xl overflow-hidden hover:border-accent/40 transition-all duration-500 hover:shadow-lift shadow-soft opacity-0 translate-y-20"
+              className="project-card group overflow-hidden rounded-2xl border border-border bg-surface shadow-soft transition-all duration-500 hover:border-accent/40 hover:shadow-lift"
             >
               <div className="relative h-40 sm:h-48 md:h-56 overflow-hidden border-b border-border">
                 <Image
@@ -88,7 +88,7 @@ export default function Projects() {
                     href={project.liveDemo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 bg-accent hover:bg-accent-strong text-white py-3 px-4 rounded-xl text-sm font-bold transition-all duration-300 transform hover:-translate-y-1"
+                    className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-accent-strong"
                   >
                     <span>Live Demo</span>
                     <ExternalLink size={16} />
@@ -98,7 +98,7 @@ export default function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${project.title} on GitHub`}
-                    className="flex items-center justify-center gap-2 border border-border hover:border-accent hover:text-accent text-muted-strong py-3 px-4 rounded-xl text-sm font-bold transition-all duration-300 transform hover:-translate-y-1"
+                    className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-border px-4 py-3 text-sm font-bold text-muted-strong transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:text-accent"
                   >
                     <Github size={18} />
                     <span className="sr-only">GitHub</span>

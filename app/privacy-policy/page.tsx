@@ -5,7 +5,7 @@ export default function PrivacyPolicy() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <NavBar />
-      <main className="flex-grow max-w-4xl mx-auto px-6 py-16 md:py-24">
+      <main className="mx-auto w-full max-w-4xl flex-grow px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
         <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-8 tracking-tighter">
           Privacy Policy
         </h1>
@@ -13,7 +13,7 @@ export default function PrivacyPolicy() {
           Last updated: February 25, 2026
         </p>
 
-        <section className="space-y-12">
+        <section className="space-y-10 sm:space-y-12">
           <div>
             <h2 className="text-2xl font-bold text-foreground mb-4">
               1. Introduction

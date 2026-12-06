@@ -16,11 +16,12 @@ export default function Footer() {
   const [projectsOpen, setProjectsOpen] = useState(false);
 
   const headingClass = "text-lg font-bold text-foreground";
-  const linkClass = "text-muted-strong hover:text-accent transition-colors";
+  const linkClass =
+    "inline-flex min-h-11 min-w-11 items-center text-muted-strong transition-colors hover:text-accent";
 
   return (
-    <footer className="bg-surface-muted text-foreground pt-12 sm:pt-16 pb-8 px-4 sm:px-8 md:px-16 border-t border-border text-sm">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-8">
+    <footer className="border-t border-border bg-surface-muted px-4 pb-8 pt-12 text-sm text-foreground sm:px-6 sm:pt-16 lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
         {/* Brand Section */}
         <div className="sm:col-span-2 lg:col-span-1">
           <div className="flex items-center gap-2 mb-6">
@@ -37,11 +38,11 @@ export default function Footer() {
               Matembo Tech
             </span>
           </div>
-          <p className="text-muted-strong mb-10">
+          <p className="mb-8 max-w-md text-muted-strong">
             Building intelligent automation systems that streamline operations
             and drive business growth.
           </p>
-          <div className="flex gap-4 mt-4">
+          <div className="flex flex-wrap gap-3">
             {[
               {
                 href: "https://www.facebook.com/MatemboTech",
@@ -69,7 +70,7 @@ export default function Footer() {
                 href={href}
                 target="_blank"
                 aria-label={label}
-                className="w-10 h-10 rounded-full bg-surface border border-border text-muted-strong flex items-center justify-center hover:bg-accent hover:border-accent hover:text-white transition-colors duration-300"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-muted-strong transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-white"
               >
                 <Icon size={18} />
               </Link>
@@ -81,7 +82,7 @@ export default function Footer() {
         <div>
           <h4 className={headingClass}>Quick Links</h4>
           <div className="w-8 h-[3px] bg-accent rounded-full mb-7 mt-3" />
-          <ul className="flex flex-col gap-5 text-muted-strong">
+          <ul className="flex flex-col gap-1 text-muted-strong">
             <li>
               <Link href="/" className={linkClass}>
                 Home
@@ -101,7 +102,7 @@ export default function Footer() {
               <div>
                 <button
                   onClick={() => setProjectsOpen(!projectsOpen)}
-                  className={`flex items-center gap-1.5 ${linkClass} cursor-pointer w-full text-left`}
+                  className={`flex min-h-11 w-full items-center gap-1.5 text-left ${linkClass}`}
                   aria-expanded={projectsOpen}
                 >
                   Projects
@@ -111,11 +112,11 @@ export default function Footer() {
                   />
                 </button>
                 {projectsOpen && (
-                  <ul className="mt-3 ml-2 flex flex-col gap-3 border-l border-border pl-3">
+                  <ul className="ml-2 mt-1 flex flex-col gap-1 border-l border-border pl-3">
                     <li>
                       <Link
                         href="/portfolio/website-design"
-                        className="text-muted hover:text-accent transition-colors text-sm"
+                        className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-accent"
                       >
                         Web Designs
                       </Link>
@@ -123,7 +124,7 @@ export default function Footer() {
                     <li>
                       <Link
                         href="/portfolio/app-design"
-                        className="text-muted hover:text-accent transition-colors text-sm"
+                        className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-accent"
                       >
                         App Designs
                       </Link>
@@ -131,7 +132,7 @@ export default function Footer() {
                     <li>
                       <Link
                         href="/portfolio/graphics-design"
-                        className="text-muted hover:text-accent transition-colors text-sm"
+                        className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-accent"
                       >
                         Graphics Designs
                       </Link>
@@ -152,7 +153,7 @@ export default function Footer() {
         <div>
           <h4 className={headingClass}>Resources</h4>
           <div className="w-8 h-[3px] bg-accent rounded-full mb-7 mt-3" />
-          <ul className="flex flex-col gap-5 text-muted-strong">
+          <ul className="flex flex-col gap-1 text-muted-strong">
             <li>
               <Link href="#" className={linkClass}>
                 Workflows
@@ -175,7 +176,7 @@ export default function Footer() {
         <div>
           <h4 className={headingClass}>Legal</h4>
           <div className="w-8 h-[3px] bg-accent rounded-full mb-7 mt-3" />
-          <ul className="flex flex-col gap-5 text-muted-strong">
+          <ul className="flex flex-col gap-1 text-muted-strong">
             <li>
               <Link href="/privacy-policy" className={linkClass}>
                 Privacy Policy
@@ -201,38 +202,47 @@ export default function Footer() {
               type="email"
               placeholder="Your email"
               aria-label="Email address"
-              className="w-full bg-surface border border-border rounded-lg py-3 px-4 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-colors text-foreground placeholder:text-muted"
+              className="w-full rounded-lg border border-border bg-surface px-4 py-3 text-base text-foreground transition-colors placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
             />
           </div>
-          <button className="w-full bg-accent hover:bg-accent-strong text-white font-bold py-3 rounded-lg flex items-center justify-center gap-2 transition-colors mb-4 cursor-pointer">
+          <button className="mb-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent py-3 font-bold text-white transition-colors hover:bg-accent-strong">
             Subscribe <ArrowRight size={16} />
           </button>
-          <div className="flex items-start gap-2">
+          <label
+            htmlFor="terms"
+            className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 py-1 text-xs text-muted-strong"
+          >
             <input
               type="checkbox"
               id="terms"
-              className="mt-1 accent-accent"
+              className="h-5 w-5 shrink-0 accent-accent"
             />
-            <label htmlFor="terms" className="text-xs text-muted-strong">
+            <span>
               I agree to the{" "}
-              <Link href="#" className="text-accent hover:underline">
+              <Link
+                href="/terms-and-conditions"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center text-accent hover:underline"
+              >
                 Terms
               </Link>
-            </label>
-          </div>
+            </span>
+          </label>
         </div>
       </div>
 
       {/* Copyright */}
-      <div className="max-w-7xl mx-auto mt-20 sm:mt-28 pt-8 sm:pt-10 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4 text-muted text-xs">
+      <div className="mx-auto mt-12 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-border pt-8 text-xs text-muted sm:mt-16 sm:flex-row sm:pt-10">
         <p>© {new Date().getFullYear()} Matembo Tech. All rights reserved.</p>
-        <div className="flex gap-6">
-          <Link href="/privacy-policy" className="hover:text-accent transition-colors">
+        <div className="flex gap-4">
+          <Link
+            href="/privacy-policy"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center transition-colors hover:text-accent"
+          >
             Privacy
           </Link>
           <Link
             href="/terms-and-conditions"
-            className="hover:text-accent transition-colors"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center transition-colors hover:text-accent"
           >
             Terms
           </Link>

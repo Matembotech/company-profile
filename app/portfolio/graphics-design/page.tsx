@@ -117,8 +117,8 @@ export default function GraphicsDesignsPage() {
       <hr className="w-full border-accent/30 border-t" />
 
       {/* Hero */}
-      <section className="relative pt-20 sm:pt-28 pb-10 sm:pb-14 px-4 sm:px-6 md:px-10">
-        <div className="max-w-7xl mx-auto text-center">
+      <section className="relative px-4 pb-10 pt-16 sm:px-6 sm:pb-14 sm:pt-24 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl text-center">
           <motion.h6
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -149,8 +149,8 @@ export default function GraphicsDesignsPage() {
       </section>
 
       {/* Category Tabs */}
-      <section className="relative pb-6 px-4 sm:px-6 md:px-10">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative px-4 pb-6 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -161,7 +161,7 @@ export default function GraphicsDesignsPage() {
               <button
                 key={cat.id}
                 onClick={() => setActiveTab(cat.id)}
-                className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer border flex items-center gap-2 ${
+                className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-all duration-300 sm:px-6 ${
                   activeTab === cat.id
                     ? "bg-accent text-white border-accent shadow-soft"
                     : "bg-surface text-muted-strong border-border hover:border-accent hover:text-accent"
@@ -176,8 +176,8 @@ export default function GraphicsDesignsPage() {
       </section>
 
       {/* Image Grid */}
-      <section className="relative py-10 sm:py-16 px-4 sm:px-6 md:px-10">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -193,8 +193,17 @@ export default function GraphicsDesignsPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.06 }}
-                  className="group rounded-2xl overflow-hidden border border-border bg-surface shadow-soft cursor-pointer hover:border-accent/40 hover:shadow-lift transition-all duration-300"
+                  className="group relative cursor-pointer overflow-hidden rounded-2xl border border-border bg-surface shadow-soft transition-all duration-300 hover:border-accent/40 hover:shadow-lift"
                   onClick={() => openLightbox(i)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      openLightbox(i);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`View ${img.alt}`}
                 >
                   <div className="relative w-full aspect-[4/3] overflow-hidden">
                     <Image
@@ -205,8 +214,8 @@ export default function GraphicsDesignsPage() {
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     {/* Overlay on hover */}
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
-                      <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-accent text-white text-xs font-semibold px-4 py-2 rounded-full flex items-center gap-1.5">
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/30">
+                      <span className="flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-white opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
                         View
                         <ArrowRight size={12} />
                       </span>
@@ -241,9 +250,9 @@ export default function GraphicsDesignsPage() {
       </section>
 
       {/* CTA */}
-      <section className="relative py-16 sm:py-20 px-4 sm:px-6 md:px-10">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="rounded-2xl overflow-hidden p-8 sm:p-12 bg-surface border border-border shadow-soft">
+      <section className="relative px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-soft sm:p-10 lg:p-12">
             <div className="w-14 h-14 rounded-full bg-accent-soft border border-accent/20 flex items-center justify-center mx-auto mb-5">
               <Palette size={24} className="text-accent" />
             </div>
@@ -256,7 +265,7 @@ export default function GraphicsDesignsPage() {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-accent hover:bg-accent-strong text-white font-bold py-3 px-8 rounded-full transition-colors duration-300 shadow-soft cursor-pointer"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-3 font-bold text-white shadow-soft transition-colors duration-300 hover:bg-accent-strong sm:w-auto"
             >
               Start a Project
               <ArrowRight size={16} />
@@ -286,7 +295,8 @@ export default function GraphicsDesignsPage() {
             {/* Close button */}
             <button
               onClick={closeLightbox}
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/[0.12] flex items-center justify-center text-white transition-colors cursor-pointer"
+              className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.12] bg-white/10 text-white transition-colors hover:bg-white/20 sm:right-6 sm:top-6"
+              aria-label="Close image viewer"
             >
               <X size={20} />
             </button>
@@ -298,7 +308,8 @@ export default function GraphicsDesignsPage() {
                   e.stopPropagation();
                   goToPrev();
                 }}
-                className="absolute left-2 sm:left-4 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/[0.12] flex items-center justify-center text-white transition-colors cursor-pointer"
+                className="absolute left-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.12] bg-white/10 text-white transition-colors hover:bg-white/20 sm:left-4 sm:h-12 sm:w-12"
+                aria-label="Previous image"
               >
                 <ChevronLeft size={22} />
               </button>
@@ -311,7 +322,8 @@ export default function GraphicsDesignsPage() {
                   e.stopPropagation();
                   goToNext();
                 }}
-                className="absolute right-2 sm:right-4 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/[0.12] flex items-center justify-center text-white transition-colors cursor-pointer"
+                className="absolute right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.12] bg-white/10 text-white transition-colors hover:bg-white/20 sm:right-4 sm:h-12 sm:w-12"
+                aria-label="Next image"
               >
                 <ChevronRight size={22} />
               </button>
@@ -327,7 +339,7 @@ export default function GraphicsDesignsPage() {
               className="relative z-10 max-w-[92vw] max-h-[88vh] flex flex-col items-center"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="relative w-[85vw] h-[70vh] sm:w-[70vw] sm:h-[75vh] max-w-5xl rounded-xl overflow-hidden shadow-2xl">
+              <div className="relative h-[55vh] max-h-[70vh] w-[calc(100vw-2rem)] overflow-hidden rounded-xl shadow-2xl sm:h-[75vh] sm:w-[70vw] sm:max-w-5xl">
                 <Image
                   src={currentLightboxImage.src}
                   alt={currentLightboxImage.alt}

@@ -57,8 +57,8 @@ export default function WebDesignsPage() {
       <hr className="w-full border-accent/30 border-t" />
 
       {/* Hero */}
-      <section className="relative pt-20 sm:pt-28 pb-12 sm:pb-16 px-4 sm:px-6 md:px-10">
-        <div className="max-w-7xl mx-auto text-center">
+      <section className="relative px-4 pb-12 pt-16 sm:px-6 sm:pb-16 sm:pt-24 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl text-center">
           <motion.h6
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -89,9 +89,9 @@ export default function WebDesignsPage() {
       </section>
 
       {/* Project Grid */}
-      <section className="relative py-12 sm:py-20 px-4 sm:px-6 md:px-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <section className="relative px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="mx-auto w-full max-w-7xl">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {webProjects.map((project, i) => (
               <motion.div
                 key={i}
@@ -145,7 +145,7 @@ export default function WebDesignsPage() {
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-accent transition-colors w-fit mt-auto"
+                    className="mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 text-xs font-semibold text-muted transition-colors hover:text-accent"
                   >
                     Visit Website
                     <ExternalLink size={12} />
@@ -158,9 +158,9 @@ export default function WebDesignsPage() {
       </section>
 
       {/* CTA */}
-      <section className="relative py-16 sm:py-20 px-4 sm:px-6 md:px-10">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="rounded-2xl overflow-hidden p-8 sm:p-12 bg-surface border border-border shadow-soft">
+      <section className="relative px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-soft sm:p-10 lg:p-12">
             <h2 className="text-[1.75rem] sm:text-[2.25rem] font-bold text-foreground tracking-tight mb-4">
               Have a Web Project in Mind?
             </h2>
@@ -170,7 +170,7 @@ export default function WebDesignsPage() {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-accent hover:bg-accent-strong text-white font-bold py-3 px-8 rounded-full transition-colors duration-300 shadow-soft cursor-pointer"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-3 font-bold text-white shadow-soft transition-colors duration-300 hover:bg-accent-strong sm:w-auto"
             >
               Start a Project
               <ArrowRight size={16} />

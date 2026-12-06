@@ -102,7 +102,7 @@ export default function SignupForm() {
   };
 
   const inputClass = (field: string) =>
-    `w-full bg-surface border text-foreground text-sm rounded-xl px-4 py-3 outline-none transition-all duration-200 placeholder:text-muted/60 ${
+    `w-full bg-surface border text-foreground text-base rounded-xl px-4 py-3 outline-none transition-all duration-200 placeholder:text-muted/60 ${
       errors[field]?.length > 0
         ? "border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-500/15"
         : "border-border focus:border-accent focus:ring-2 focus:ring-accent/15"
@@ -124,7 +124,7 @@ export default function SignupForm() {
         />
 
         <div className="relative z-10">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex min-h-11 items-center gap-2">
             <span className="text-foreground text-xl font-bold tracking-tight">
               Matembo<span className="text-accent">Tech</span>
             </span>
@@ -210,7 +210,7 @@ export default function SignupForm() {
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             {/* Name row */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-semibold text-muted-strong ml-0.5">
                   First name
@@ -294,7 +294,7 @@ export default function SignupForm() {
                 <button
                   type="button"
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted hover:text-foreground transition-colors"
+                  className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-muted transition-colors hover:text-foreground"
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? (
@@ -353,7 +353,7 @@ export default function SignupForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-accent hover:bg-accent-strong disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-xl mt-2 transition-all duration-200 active:scale-[0.98] shadow-soft text-sm tracking-wide"
+              className="mt-2 w-full min-h-11 rounded-xl bg-accent py-3.5 text-sm font-semibold tracking-wide text-white shadow-soft transition-all duration-200 hover:bg-accent-strong active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
@@ -387,7 +387,7 @@ export default function SignupForm() {
           <p className="text-center text-sm text-muted mt-8">
             Already have an account?{" "}
             <Link
-              className="text-accent font-semibold hover:underline"
+              className="inline-flex min-h-11 items-center text-accent font-semibold hover:underline"
               href="/signin"
             >
               Sign in

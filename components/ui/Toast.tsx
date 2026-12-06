@@ -28,8 +28,8 @@ const Toast: React.FC<ToastProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed top-6 right-6 z-[200] animate-in slide-in-from-right-10 fade-in duration-500">
-      <div className="bg-surface border border-border rounded-2xl p-4 shadow-lift flex items-center gap-4 min-w-[300px]">
+    <div className="fixed left-4 right-4 top-4 z-[200] animate-in slide-in-from-right-10 fade-in duration-500 sm:left-auto sm:right-6 sm:top-6 sm:w-full sm:max-w-sm">
+      <div className="flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 shadow-lift w-full max-w-sm">
         <div
           className={`p-2 rounded-full ${type === "success" ? "bg-accent-soft" : "bg-red-50"}`}
         >
@@ -50,7 +50,7 @@ const Toast: React.FC<ToastProps> = ({
         <button
           onClick={onClose}
           aria-label="Dismiss notification"
-          className="p-1 hover:bg-surface-muted rounded-lg transition-colors text-muted hover:text-foreground"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
         >
           <X className="w-5 h-5" />
         </button>

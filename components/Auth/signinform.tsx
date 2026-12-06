@@ -100,7 +100,7 @@ export default function SigninForm() {
   };
 
   const inputClass = (field: "email" | "password") =>
-    `w-full bg-surface border text-foreground text-sm rounded-xl px-4 py-3.5 outline-none transition-all duration-200 placeholder:text-muted/60 ${
+    `w-full bg-surface border text-foreground text-base rounded-xl px-4 py-3.5 outline-none transition-all duration-200 placeholder:text-muted/60 ${
       errors[field].length > 0
         ? "border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-500/15"
         : "border-border focus:border-accent focus:ring-2 focus:ring-accent/15"
@@ -124,7 +124,7 @@ export default function SigninForm() {
         />
 
         <div className="relative z-10">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex min-h-11 items-center gap-2">
             <span className="text-foreground text-xl font-bold tracking-tight">
               Matembo<span className="text-accent">Tech</span>
             </span>
@@ -231,7 +231,7 @@ export default function SigninForm() {
                 </label>
                 <Link
                   href="#"
-                  className="text-xs text-accent hover:text-accent-strong transition-colors"
+                  className="inline-flex min-h-11 items-center text-xs text-accent transition-colors hover:text-accent-strong"
                 >
                   Forgot password?
                 </Link>
@@ -249,7 +249,7 @@ export default function SigninForm() {
                 <button
                   type="button"
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted hover:text-foreground transition-colors"
+                  className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-muted transition-colors hover:text-foreground"
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? (
@@ -281,7 +281,7 @@ export default function SigninForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-accent hover:bg-accent-strong disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-xl mt-1 transition-all duration-200 active:scale-[0.98] shadow-soft text-sm tracking-wide"
+              className="mt-1 w-full min-h-11 rounded-xl bg-accent py-3.5 text-sm font-semibold tracking-wide text-white shadow-soft transition-all duration-200 hover:bg-accent-strong active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isLoading ? (
                 <span className="flex items-center justify-center gap-2">
@@ -325,7 +325,7 @@ export default function SigninForm() {
             <button
               type="button"
               onClick={handleGoogleLogin}
-              className="w-full bg-surface border border-border hover:bg-surface-muted hover:border-border-strong text-foreground text-sm font-semibold py-3.5 rounded-xl transition-all duration-200 flex items-center justify-center gap-3 active:scale-[0.98]"
+              className="flex min-h-11 w-full items-center justify-center gap-3 rounded-xl border border-border bg-surface py-3.5 text-sm font-semibold text-foreground transition-all duration-200 hover:border-border-strong hover:bg-surface-muted active:scale-[0.98]"
             >
               <Image
                 src="/Logo-google-icon-PNG.png"
@@ -340,7 +340,7 @@ export default function SigninForm() {
           <p className="text-center text-sm text-muted mt-8">
             Don&apos;t have an account?{" "}
             <Link
-              className="text-accent font-semibold hover:underline"
+              className="inline-flex min-h-11 items-center text-accent font-semibold hover:underline"
               href="/signup"
             >
               Create one

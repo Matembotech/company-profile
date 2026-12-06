@@ -130,11 +130,11 @@ export default function AboutPage() {
     <main className="min-h-screen overflow-x-hidden bg-white text-[#0F172A]">
       <NavBar />
 
-      <div className="mx-auto w-full max-w-[1152px] px-5 sm:px-6">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* 1. Hero */}
         <section className="relative overflow-hidden pt-12 sm:pt-16 lg:pt-20">
           <h1
-            className="about-fade relative z-0 text-mega font-semibold uppercase text-[#0F172A]"
+            className="about-fade relative z-0 text-[clamp(2.2rem,8.5vw,6rem)] font-semibold uppercase text-[#0F172A]"
             style={{
               fontWeight: 600,
               lineHeight: 0.95,
@@ -145,7 +145,7 @@ export default function AboutPage() {
             <span className="block sm:inline">MATEMBO DEV</span>
           </h1>
 
-          <div className="about-fade relative z-10 mx-auto -mt-8 flex w-full max-w-[300px] justify-center sm:-mt-10 sm:max-w-[360px] md:-mt-12 md:max-w-[440px] lg:-mt-16 lg:max-w-[520px]">
+          <div className="about-fade relative z-10 mx-auto mt-3 flex w-full max-w-[300px] justify-center sm:-mt-10 sm:max-w-[360px] md:-mt-12 md:max-w-[440px] lg:-mt-16 lg:max-w-[520px]">
             <Image
               src="/matembo-portrait.webp"
               alt="Portrait of Matembo"
@@ -192,7 +192,7 @@ export default function AboutPage() {
         </section>
 
         {/* 2. Our Story */}
-        <section className="border-t border-[#E7E5E4] py-24 md:py-32">
+        <section className="border-t border-[#E7E5E4] py-12 sm:py-16 lg:py-24">
           <div className="grid gap-10 md:grid-cols-12 md:gap-12">
             <div className="md:col-span-5">
               <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#475569]">
@@ -230,12 +230,12 @@ export default function AboutPage() {
         </section>
 
         {/* 3. Numbers */}
-        <section className="border-t border-[#E7E5E4] py-24 md:py-32">
+        <section className="border-t border-[#E7E5E4] py-12 sm:py-16 lg:py-24">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#475569]">
             Numbers
           </p>
 
-          <dl className="mt-10 grid grid-cols-1 sm:grid-cols-4">
+          <dl className="mt-10 grid grid-cols-2 md:grid-cols-4">
             {companyStats.map((stat, index) => (
               <div
                 key={stat.label}
@@ -254,7 +254,7 @@ export default function AboutPage() {
         </section>
 
         {/* 4. Vision */}
-        <section className="border-t border-[#E7E5E4] py-24 md:py-32">
+        <section className="border-t border-[#E7E5E4] py-12 sm:py-16 lg:py-24">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#475569]">
             Vision
           </p>
@@ -283,7 +283,7 @@ export default function AboutPage() {
         </section>
 
         {/* 5. Skills */}
-        <section className="border-t border-[#E7E5E4] py-24 md:py-32">
+        <section className="border-t border-[#E7E5E4] py-12 sm:py-16 lg:py-24">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#475569]">
             Skills
           </p>
@@ -366,7 +366,7 @@ export default function AboutPage() {
         </section>
 
         {/* 6. Our Journey */}
-        <section className="border-t border-[#E7E5E4] py-24 md:py-32">
+        <section className="border-t border-[#E7E5E4] py-12 sm:py-16 lg:py-24">
           <h2
             className="text-center text-3xl font-semibold uppercase sm:text-4xl"
             style={{
@@ -408,8 +408,8 @@ export default function AboutPage() {
       </div>
 
       {/* 7. Closing band */}
-      <section className="w-full bg-[#0F172A] py-24 text-white md:py-32">
-        <div className="mx-auto w-full max-w-[1152px] px-5 sm:px-6">
+      <section className="w-full bg-[#0F172A] py-12 text-white sm:py-16 lg:py-24">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-white/60">
             Ready to scale your vision?
           </p>
@@ -421,7 +421,7 @@ export default function AboutPage() {
           </h2>
           <Link
             href="/contact"
-            className="mt-10 inline-block border-b border-[#E8A58F] pb-1 text-base text-white transition-colors hover:text-[#E8A58F]"
+            className="mt-6 inline-flex min-h-11 items-center border-b border-[#E8A58F] pb-1 text-base text-white transition-colors hover:text-[#E8A58F]"
           >
             Start a project
           </Link>

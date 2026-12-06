@@ -43,13 +43,13 @@ const LogoutModal: React.FC<LogoutModalProps> = ({
         <div className="flex gap-2.5 mt-1">
           <button
             onClick={onClose}
-            className="flex-1 py-2.5 px-4 bg-surface-muted hover:bg-border/60 border border-border text-muted-strong hover:text-foreground text-sm font-semibold rounded-xl transition-all duration-200"
+            className="min-h-11 flex-1 rounded-xl border border-border bg-surface-muted px-4 py-2.5 text-sm font-semibold text-muted-strong transition-all duration-200 hover:bg-border/60 hover:text-foreground"
           >
             Cancel
           </button>
           <button
             onClick={onConfirm}
-            className="flex-1 py-2.5 px-4 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-xl transition-all duration-200 active:scale-[0.97] shadow-soft"
+            className="min-h-11 flex-1 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-soft transition-all duration-200 hover:bg-red-700 active:scale-[0.97]"
           >
             Yes, sign out
           </button>

@@ -17,7 +17,7 @@ export default function NavLink({ href, children, onClick }: NavLinkProps) {
     <Link
       href={href}
       onClick={onClick}
-      className={`relative px-3 py-2.5 text-sm font-semibold transition-colors duration-200
+      className={`relative flex min-h-11 w-full items-center rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors duration-200 lg:w-auto
         ${isActive ? "text-accent" : "text-muted hover:text-foreground"}
       `}
     >
