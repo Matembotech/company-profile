@@ -1,6 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+import {
+  getSafeAuthErrorDetails,
+  isAdminAuthDiagnosticsEnabled,
+  logAdminAuthDiagnostic,
+} from "@/lib/admin/auth-diagnostics";
 import { getSafeAdminNext } from "@/lib/admin/url";
 import { getAdminAuthEnv, isAllowedAdminEmail } from "@/lib/env";
 
@@ -12,6 +17,16 @@ const SECURE_COOKIE_OPTIONS = {
   sameSite: "lax" as const,
   path: "/",
 };
+
+function hasEnvironmentValue(name: string): boolean {
+  return Boolean(process.env[name]?.trim());
+}
+
+function hasSupabaseAuthCookie(request: NextRequest): boolean {
+  return request.cookies
+    .getAll()
+    .some(({ name }) => /^sb-.+-auth-token(?:\.\d+)?$/.test(name));
+}
 
 function copyCookies(from: NextResponse, to: NextResponse) {
   for (const cookie of from.cookies.getAll()) {
@@ -74,8 +89,27 @@ export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   const env = getAdminAuthEnv();
+  const diagnosticsEnabled = isAdminAuthDiagnosticsEnabled();
+  const routeGroup = isLogin
+    ? "login"
+    : isApi
+      ? "admin_api"
+      : "admin_page";
+  const authCookiePresent = diagnosticsEnabled
+    ? hasSupabaseAuthCookie(request)
+    : undefined;
 
   if (!env) {
+    logAdminAuthDiagnostic("proxy_configuration", {
+      outcome: "failed",
+      routeGroup,
+      authConfigValid: false,
+      supabaseUrlPresent: hasEnvironmentValue("NEXT_PUBLIC_SUPABASE_URL"),
+      publicKeyPresent: Boolean(
+        hasEnvironmentValue("NEXT_PUBLIC_SUPABASE_ANON_KEY") ||
+          hasEnvironmentValue("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"),
+      ),
+    });
     noStore(response);
 
     if (isLogin) {
@@ -123,10 +157,43 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const { data } = await supabase.auth.getUser();
+  let sessionResult: Awaited<ReturnType<typeof supabase.auth.getUser>>;
+
+  try {
+    sessionResult = await supabase.auth.getUser();
+  } catch (error) {
+    if (!isLogin || authCookiePresent) {
+      logAdminAuthDiagnostic("proxy_session", {
+        outcome: "threw",
+        routeGroup,
+        hasAuthCookie: authCookiePresent,
+        ...getSafeAuthErrorDetails(error),
+      });
+    }
+    throw error;
+  }
+
+  const { data, error: sessionError } = sessionResult;
+  const userEmail = data.user?.email;
   const allowed = Boolean(
-    data.user?.email && isAllowedAdminEmail(data.user.email),
+    userEmail && isAllowedAdminEmail(userEmail),
   );
+
+  if (!isLogin || authCookiePresent || sessionError) {
+    logAdminAuthDiagnostic("proxy_session", {
+      outcome: sessionError
+        ? "returned_error"
+        : allowed
+          ? "allowed"
+          : "denied",
+      routeGroup,
+      hasAuthCookie: authCookiePresent,
+      userEmailPresent: Boolean(userEmail),
+      allowlisted: Boolean(userEmail && allowed),
+      authErrorReturned: Boolean(sessionError),
+      ...getSafeAuthErrorDetails(sessionError),
+    });
+  }
 
   noStore(response);
 

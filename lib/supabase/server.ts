@@ -24,6 +24,17 @@ const SECURE_COOKIE_OPTIONS = {
   path: "/",
 };
 
+export type AdminAuthCookieWriteEvent = {
+  outcome: "written" | "failed";
+  cookieCount: number;
+  writtenCookieCount: number;
+  error?: unknown;
+};
+
+type AdminAuthClientOptions = {
+  onCookieWrite?: (event: AdminAuthCookieWriteEvent) => void;
+};
+
 /**
  * Create a Supabase client bound to the current request's auth cookies.
  *
@@ -32,7 +43,9 @@ const SECURE_COOKIE_OPTIONS = {
  * - In Server Components the cookie store is read-only; writes are ignored and
  *   the proxy is responsible for refreshing the session cookies.
  */
-export async function createAdminAuthClient() {
+export async function createAdminAuthClient(
+  options: AdminAuthClientOptions = {},
+) {
   const env = getAdminAuthEnv();
 
   if (!env) {
@@ -50,6 +63,8 @@ export async function createAdminAuthClient() {
         return cookieStore.getAll();
       },
       setAll(cookiesToSet) {
+        let writtenCookieCount = 0;
+
         try {
           for (const { name, value, options } of cookiesToSet) {
             cookieStore.set({
@@ -58,10 +73,33 @@ export async function createAdminAuthClient() {
               ...options,
               ...SECURE_COOKIE_OPTIONS,
             });
+            writtenCookieCount += 1;
           }
-        } catch {
+        } catch (error) {
+          try {
+            options.onCookieWrite?.({
+              outcome: "failed",
+              cookieCount: cookiesToSet.length,
+              writtenCookieCount,
+              error,
+            });
+          } catch {
+            // Diagnostic callbacks must not change cookie handling.
+          }
+
           // Server Components cannot mutate cookies. The proxy refreshes the
           // session and writes the updated cookies on the response instead.
+          return;
+        }
+
+        try {
+          options.onCookieWrite?.({
+            outcome: "written",
+            cookieCount: cookiesToSet.length,
+            writtenCookieCount,
+          });
+        } catch {
+          // Diagnostic callbacks must not change cookie handling.
         }
       },
     },

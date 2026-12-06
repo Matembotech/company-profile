@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:admin-push": "node --test tests/admin-push.test.cjs"
+    "test:admin-push": "node --test tests/admin-push.test.cjs",
+    "test:admin-auth-diagnostics": "node --test tests/admin-auth-diagnostics.test.cjs"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
